@@ -7,7 +7,7 @@
       catch (error) { if (attempt === 1) throw error; }
     }
   }
-  const [data, geography, chronology, candidateCoverage, route, chapterClues, sceneReviews] = await Promise.all(['journey', 'geography', 'chronology', 'candidate-coverage', 'route-xufengnian', 'chapter-clues', 'scene-reviews'].map(name => loadJson(`data/${name}.json?v=world-review-20261124nm`)));
+  const [data, geography, chronology, candidateCoverage, route, chapterClues, sceneReviews] = await Promise.all(['journey', 'geography', 'chronology', 'candidate-coverage', 'route-xufengnian', 'chapter-clues', 'scene-reviews'].map(name => loadJson(`data/${name}.json?v=world-review-20261209t`)));
   const occurrenceSummary = candidateCoverage.paragraph_records === undefined ? '' : `机器索引另有 ${candidateCoverage.paragraph_records} 条候选与段落的对应记录，其中 ${candidateCoverage.records_with_review_reference} 条的段落被该候选的审核记录引用；引用同段不代表逐次审核完成。`;
   $('candidate-coverage').textContent = `${candidateCoverage.sample_reviewed} / ${candidateCoverage.candidate_count} 条机器候选已有样例判断或地图关联，${candidateCoverage.without_sample} 条尚无样例。${candidateCoverage.scope}${occurrenceSummary}`;
   const ns = 'http://www.w3.org/2000/svg';

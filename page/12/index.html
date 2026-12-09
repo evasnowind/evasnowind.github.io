@@ -231,7 +231,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://prayerlaputa.com/2017/01/10/2017-01-11_%E3%80%90%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E3%80%91java_sdk%E7%AF%87%E2%80%93Integer/">
+    <link itemprop="mainEntityOfPage" href="https://prayerlaputa.com/2017/01/10/2017-01-11_%E3%80%90%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E3%80%91java_sdk%E7%AF%87%E2%80%93CopyOnWrite%E5%AE%B9%E5%99%A8/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar-150.png">
@@ -249,7 +249,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2017/01/10/2017-01-11_%E3%80%90%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E3%80%91java_sdk%E7%AF%87%E2%80%93Integer/" class="post-title-link" itemprop="url">【源码分析】Java sdk篇–Integer</a>
+          <a href="/2017/01/10/2017-01-11_%E3%80%90%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E3%80%91java_sdk%E7%AF%87%E2%80%93CopyOnWrite%E5%AE%B9%E5%99%A8/" class="post-title-link" itemprop="url">【源码分析】Java sdk篇–CopyOnWrite容器</a>
         </h2>
 
         <div class="post-meta-container">
@@ -267,7 +267,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -275,11 +275,7 @@
       </span>
       <span class="post-meta-item-text">分类于</span>
         <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Java/" itemprop="url" rel="index"><span itemprop="name">Java</span></a>
-        </span>
-          ，
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Java/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" itemprop="url" rel="index"><span itemprop="name">源码分析</span></a>
+          <a href="/categories/%E9%98%85%E8%AF%BB/" itemprop="url" rel="index"><span itemprop="name">阅读</span></a>
         </span>
     </span>
 
@@ -290,7 +286,7 @@
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>789</span>
+      <span>729</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -308,10 +304,10 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>今天用到了Java中Integer.highestOneBit方法，之前还真没注意Integer中还有位运算相关的方法，这里简单列举一下，方便后续查：</p>
+          <p>工作中遇到CopyOnWriteArrayList这个类，略好奇，简单学习了一下，这里做个笔记。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2017/01/10/2017-01-11_%E3%80%90%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E3%80%91java_sdk%E7%AF%87%E2%80%93Integer/">
+              <a class="btn" href="/2017/01/10/2017-01-11_%E3%80%90%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E3%80%91java_sdk%E7%AF%87%E2%80%93CopyOnWrite%E5%AE%B9%E5%99%A8/">
                 阅读全文 &raquo;
               </a>
             </div>
@@ -378,7 +374,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -485,7 +481,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -592,7 +588,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -703,7 +699,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -810,7 +806,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -917,7 +913,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1024,7 +1020,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1131,7 +1127,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1238,7 +1234,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 12:59:15" itemprop="dateModified" datetime="2026-12-09T12:59:15+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:03:41" itemprop="dateModified" datetime="2026-12-09T13:03:41+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
