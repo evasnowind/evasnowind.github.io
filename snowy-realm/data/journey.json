@@ -1,0 +1,793 @@
+{
+  "title": "白马出凉州",
+  "scope": "第一卷第 52—70 章：至青城山溪畔为止",
+  "version": "用户提供的 EPUB，文件内标注作者为烽火戏诸侯；版本来源及完整性尚未核实",
+  "sha256": "047efa4cd69e2be5403ac43419ea7e9572f783491953eb8b345102cc1c499012",
+  "places": [
+    {
+      "id": "departure",
+      "name": "出发城池",
+      "kind": "出发地",
+      "x": 130,
+      "y": 245,
+      "description": "第 54 章叙述出城，并称该城位于北凉最南部；本样本不推断城名。",
+      "certainty": "原文明确出城；城名在本处留待进一步核对"
+    },
+    {
+      "id": "road",
+      "name": "出城官道",
+      "kind": "行进地点",
+      "x": 323,
+      "y": 164,
+      "description": "出城后沿官道行进，陈芝豹在途中送行。",
+      "certainty": "原文明确；图上位置为示意"
+    },
+    {
+      "id": "shortcut",
+      "name": "雍州边境小道",
+      "kind": "遭遇地点",
+      "x": 555,
+      "y": 261,
+      "description": "进入雍州后遭遇暴雨，队伍抄近路；红甲拦路。小道没有精确地名。",
+      "certainty": "原文明确；图上位置为示意"
+    },
+    {
+      "id": "yingchuan",
+      "name": "颖椽县城",
+      "kind": "抵达地点",
+      "x": 797,
+      "y": 165,
+      "description": "颖椽位于雍州北面，接近北凉；官员出城三十里迎候，队伍绕行后进入城中晋兰亭私宅。",
+      "certainty": "原文明确到达城中私宅；官员候迎点不等于队伍路线"
+    },
+    {
+      "id": "hengshui",
+      "name": "衡水城",
+      "kind": "计划目的地",
+      "x": 541,
+      "y": 82,
+      "description": "第 56 章预期在衡水城住下；第 57—59 章实际走向颖椽。两地是否同一尚无定论。",
+      "certainty": "仅为行程预期，是否到达未知"
+    },
+    {
+      "id": "winestall",
+      "name": "路旁酒摊",
+      "kind": "歇脚 · 仙鹤亭附近",
+      "x": 1010,
+      "y": 135,
+      "description": "停在路旁酒摊饮酒；徐凤年称此处靠近仙鹤亭边的口水井。没有证据表明一行进入仙鹤亭。",
+      "certainty": "酒摊停留和与井相近明确；距离与坐标未知"
+    },
+    {
+      "id": "mountain",
+      "name": "青城山小道",
+      "kind": "入山 · 变更行程",
+      "x": 1170,
+      "y": 250,
+      "description": "原定黄昏进未具名城休息，却改走小道进入青城山；不推定城名。",
+      "certainty": "实际入山明确；原定城名与具体位置未知"
+    },
+    {
+      "id": "temple",
+      "name": "废旧道观",
+      "kind": "当夜歇脚",
+      "x": 1320,
+      "y": 150,
+      "description": "徐凤年依记忆说前方约一里有废观，吕钱塘探路后确认，队伍在院内生火。",
+      "certainty": "到达道观明确；一里是人物估计而非实测"
+    },
+    {
+      "id": "pavilion",
+      "name": "阴阳亭",
+      "kind": "夜间往返",
+      "x": 1445,
+      "y": 55,
+      "description": "当夜徐凤年、魏叔阳和青鸟从道观往阴阳亭作图；晨曦后徐凤年离亭，随后回到道观。",
+      "certainty": "来往先后明确；亭与观距离、方向未知"
+    },
+    {
+      "id": "huagai",
+      "name": "华盖峰山腰",
+      "kind": "山路 · 遇小山楂",
+      "x": 1510,
+      "y": 248,
+      "description": "队伍沿道绕山，经过前山门两座峰后到达华盖峰山腰。",
+      "certainty": "相对行程明确；坐标和路程未知"
+    },
+    {
+      "id": "stream",
+      "name": "山中溪畔",
+      "kind": "临水停留",
+      "x": 1710,
+      "y": 160,
+      "description": "老孟头带众人到有茅屋的临水之地，徐凤年在溪畔停留。",
+      "certainty": "到达明确；地点未命名，位置未知"
+    }
+  ],
+  "events": [
+    {
+      "id": "departure-event",
+      "title": "白马出凉州",
+      "subtitle": "春暖花开 · 行程开始",
+      "place": "departure",
+      "chapter": "第五十二、五十四章",
+      "summary": "徐凤年骑白马出行；随后叙述队伍出城，凤字营随行。",
+      "certainty": "原文明确",
+      "detail": "时间只知春暖花开；两处叙述之间有其他视角，不强行推定精确日期。",
+      "evidence": [
+        {
+          "chapter": 52,
+          "paragraph": 51,
+          "anchor": "身骑白马出凉州",
+          "claim": "春暖花开时出行"
+        },
+        {
+          "chapter": 54,
+          "paragraph": 1,
+          "anchor": "骑白马佩双刀出城",
+          "claim": "队伍出城"
+        }
+      ]
+    },
+    {
+      "id": "sendoff",
+      "title": "官道上的白衣送行",
+      "subtitle": "出城后 · 官道",
+      "place": "road",
+      "chapter": "第五十四章",
+      "summary": "队伍出城后沿官道行进，陈芝豹前来送行。",
+      "certainty": "原文明确",
+      "detail": "第 54 章称出城十几里后队伍拉开距离，当时距雍州北边境还有一日行程；这是当时的行程估计，不是精确距离。",
+      "evidence": [
+        {
+          "chapter": 54,
+          "paragraph": 2,
+          "anchor": "出城十几里路后",
+          "claim": "出城后继续行进"
+        },
+        {
+          "chapter": 54,
+          "paragraph": 31,
+          "anchor": "徐凤年走的官道",
+          "claim": "所行道路为官道"
+        },
+        {
+          "chapter": 54,
+          "paragraph": 51,
+          "anchor": "陈芝豹来为世子殿下送行",
+          "claim": "陈芝豹送行"
+        },
+        {
+          "chapter": 54,
+          "paragraph": 31,
+          "anchor": "距离雍州北边境还有一日行程",
+          "claim": "从当时位置到雍州北边境的估计"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "预计在衡水城歇脚",
+      "subtitle": "行程预期 · 尚未抵达",
+      "place": "hengshui",
+      "chapter": "第五十六章",
+      "summary": "依照当时速度，徐凤年预计黄昏能在衡水城住下。",
+      "certainty": "原文明确为预期",
+      "detail": "第 57 章称改走近路奔向预定歇脚地，第 58 章徐凤年提到要到颖椽，第 59 章到达颖椽。可合理怀疑叙述有地名不一致，但不能确定是同一地别称、改目的地或其他原因。",
+      "evidence": [
+        {
+          "chapter": 56,
+          "paragraph": 1,
+          "anchor": "黄昏可在衡水城内住下",
+          "claim": "对衡水城的预期"
+        },
+        {
+          "chapter": 57,
+          "paragraph": 7,
+          "anchor": "奔向预定的歇脚地",
+          "claim": "改道仍向预定歇脚地"
+        },
+        {
+          "chapter": 58,
+          "paragraph": 48,
+          "anchor": "活着到达颖椽",
+          "claim": "徐凤年提到颖椽"
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "title": "入雍州，暴雨改道",
+      "subtitle": "进入雍州后 · 时间未知",
+      "place": "shortcut",
+      "chapter": "第五十七章",
+      "summary": "暴雨比预期来得早，队伍离开官道，抄近路奔向预定歇脚地。",
+      "certainty": "原文明确",
+      "detail": "地点属于雍州边境小道；具体坐标未知。官员在颖椽城外三十里候迎是另一叙事视角，不代表队伍到过那里。",
+      "evidence": [
+        {
+          "chapter": 57,
+          "paragraph": 7,
+          "anchor": "不走官道，抄了一条近路",
+          "claim": "因雨改道"
+        },
+        {
+          "chapter": 57,
+          "paragraph": 9,
+          "anchor": "雍州北面的颖椽县城",
+          "claim": "颖椽位于雍州北面"
+        }
+      ]
+    },
+    {
+      "id": "ambush",
+      "title": "红甲拦路",
+      "subtitle": "雍州边境小道 · 雨中",
+      "place": "shortcut",
+      "chapter": "第五十七至五十九章",
+      "summary": "红甲现身拦路，众人交锋；车中老人出手，水甲被击倒。",
+      "certainty": "原文明确",
+      "detail": "同章另叙颖椽官员出城三十里候迎；这不是队伍所走的路线。红甲战斗之后，再由驿卒报告抵达城门。",
+      "evidence": [
+        {
+          "chapter": 57,
+          "paragraph": 39,
+          "anchor": "雍州边境小道上",
+          "claim": "遭遇发生在边境小道"
+        },
+        {
+          "chapter": 57,
+          "paragraph": 40,
+          "anchor": "红甲符将",
+          "claim": "红甲拦路"
+        },
+        {
+          "chapter": 59,
+          "paragraph": 10,
+          "anchor": "以伞做剑",
+          "claim": "老人出手"
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "title": "抄小道抵达颖椽",
+      "subtitle": "战后 · 县城",
+      "place": "yingchuan",
+      "chapter": "第五十九章",
+      "summary": "驿卒报告抵达城门；紧接着正文写徐凤年在颖椽小吏引领下进入晋兰亭私宅。",
+      "certainty": "报告与正文直接叙述",
+      "detail": "抵达城门先由驿卒转述，随后的叙述直接写徐凤年到了城中私宅；不必只凭后文旁证确认。",
+      "evidence": [
+        {
+          "chapter": 59,
+          "paragraph": 51,
+          "anchor": "已抄小道抵达城门",
+          "claim": "驿卒报告抵达城门"
+        },
+        {
+          "chapter": 59,
+          "paragraph": 54,
+          "anchor": "领着到了雅士晋兰亭的私宅",
+          "claim": "正文写到达城中私宅"
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "title": "宅中暮色",
+      "subtitle": "到达之后 · 暮色",
+      "place": "yingchuan",
+      "chapter": "第六十章",
+      "summary": "徐凤年在颖椽宅中临摹红甲图案，写到窗外暮色已深。",
+      "certainty": "原文明确",
+      "detail": "暮色是临摹过程中观察到的时间，不等于抵达城门的精确时刻。",
+      "evidence": [
+        {
+          "chapter": 60,
+          "paragraph": 3,
+          "anchor": "离开颖椽前",
+          "claim": "宅中场景关联颖椽"
+        },
+        {
+          "chapter": 60,
+          "paragraph": 5,
+          "anchor": "只见暮色深重",
+          "claim": "临摹时暮色已深"
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "title": "一夜之后",
+      "subtitle": "翌日清晨 · 晋宅",
+      "place": "yingchuan",
+      "chapter": "第六十二、六十四章",
+      "summary": "晋兰亭一夜未睡安稳，清晨处理宅中事务；第 64 章将冒雨迎客描述为“昨日”。",
+      "certainty": "原文明确，日次依上下文归纳",
+      "detail": "据第 62 章一晚与清晨、第 64 章“昨日”相互参照，将这一段视作雨中到达后的翌日；没有具体历日。第 61 章有龙虎山视角，不并入徐凤年的行动。",
+      "evidence": [
+        {
+          "chapter": 62,
+          "paragraph": 3,
+          "anchor": "一晚上没睡安稳",
+          "claim": "一夜之后为清晨"
+        },
+        {
+          "chapter": 64,
+          "paragraph": 9,
+          "anchor": "昨日出城三十里淋了一身雨",
+          "claim": "雨中迎客为昨日"
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "title": "会合后离开颖椽",
+      "subtitle": "次日（推断）· 会合后离城，时刻未知",
+      "place": "yingchuan",
+      "chapter": "第六十四章",
+      "summary": "宁峨眉黄昏时带骑兵奔赴颖椽；会合后，队伍离开县城。",
+      "certainty": "原文明确先后；日次依上下文归纳",
+      "detail": "第 64 章称宁峨眉黄昏时奔赴颖椽、会合后离城；不将奔赴时刻当成会合或离城时刻。次日依据“昨日”与上下文推断。",
+      "evidence": [
+        {
+          "chapter": 64,
+          "paragraph": 1,
+          "anchor": "在黄昏时分便带一百凤字营轻骑奔赴颖椽县城",
+          "claim": "宁峨眉黄昏奔赴颖椽"
+        },
+        {
+          "chapter": 64,
+          "paragraph": 3,
+          "anchor": "一同离开颖椽县城",
+          "claim": "会合后离城"
+        },
+        {
+          "chapter": 64,
+          "paragraph": 9,
+          "anchor": "昨日出城三十里淋了一身雨",
+          "claim": "与前日雨中迎客的时间参照"
+        }
+      ]
+    },
+    {
+      "id": "wine",
+      "title": "仙鹤亭附近的酒摊",
+      "subtitle": "离颖椽后 · 白天",
+      "place": "winestall",
+      "chapter": "第六十五章",
+      "summary": "马车在路旁酒摊停下；徐凤年称酒摊离仙鹤亭边的口水井很近。",
+      "certainty": "原文明确；两地间时间和距离未知",
+      "detail": "开篇提及河阳郡沿途，酒摊所在郡未明确。酒摊并非仙鹤亭本身；离城到此的天数与里程也没有给出。",
+      "evidence": [
+        {
+          "chapter": 65,
+          "paragraph": 1,
+          "anchor": "欣赏河阳郡沿途风景",
+          "claim": "离城后行经河阳郡沿途"
+        },
+        {
+          "chapter": 65,
+          "paragraph": 12,
+          "anchor": "看到路旁有酒摊",
+          "claim": "路旁停车"
+        },
+        {
+          "chapter": 65,
+          "paragraph": 13,
+          "anchor": "离仙鹤亭边上的口水井很近",
+          "claim": "酒摊与口水井相近"
+        },
+        {
+          "chapter": 65,
+          "paragraph": 14,
+          "anchor": "大白天的",
+          "claim": "停留发生于白天"
+        }
+      ]
+    },
+    {
+      "id": "mountain-turn",
+      "title": "不进城，改走山路",
+      "subtitle": "黄昏计划进城 · 实际入山",
+      "place": "mountain",
+      "chapter": "第六十七章",
+      "summary": "原计划黄昏进城歇息，但徐凤年没有进城，选择小道进入青城山。",
+      "certainty": "原文明确",
+      "detail": "该城未具名，也不确认与衡水、颖椽或其他城池相同；没有进入的地点不画作已到达。酒摊到入山之间是否跨日未明确。",
+      "evidence": [
+        {
+          "chapter": 67,
+          "paragraph": 14,
+          "anchor": "黄昏中要进一座城内休息",
+          "claim": "黄昏进城是原计划"
+        },
+        {
+          "chapter": 67,
+          "paragraph": 14,
+          "anchor": "没有进城",
+          "claim": "实际没有进城"
+        },
+        {
+          "chapter": 67,
+          "paragraph": 14,
+          "anchor": "一条小道进入青城山脉",
+          "claim": "改道入山"
+        }
+      ]
+    },
+    {
+      "id": "temple-night",
+      "title": "废观生火",
+      "subtitle": "入山后 · 傍晚至夜间",
+      "place": "temple",
+      "chapter": "第六十七章",
+      "summary": "入山半个时辰后暮色渐重，徐凤年估计再往上一里有旧观；吕钱塘确认后，一行在观内生火。",
+      "certainty": "叙事明确；人物估计距离",
+      "detail": "“半个时辰”是从入山至当时的经过时间；“一里”是徐凤年当时对前方道观的估计，不是酒摊至道观的距离。",
+      "evidence": [
+        {
+          "chapter": 67,
+          "paragraph": 18,
+          "anchor": "入山半个时辰",
+          "claim": "入山后的时间"
+        },
+        {
+          "chapter": 67,
+          "paragraph": 20,
+          "anchor": "在往上一里路",
+          "claim": "徐凤年估计前方距离"
+        },
+        {
+          "chapter": 67,
+          "paragraph": 24,
+          "anchor": "确有一座空落道观",
+          "claim": "探路确认道观"
+        },
+        {
+          "chapter": 67,
+          "paragraph": 27,
+          "anchor": "在院中升起火堆",
+          "claim": "一行到达并生火"
+        }
+      ]
+    },
+    {
+      "id": "pavilion-night",
+      "title": "夜往阴阳亭作图",
+      "subtitle": "同夜 · 观外支线",
+      "place": "pavilion",
+      "chapter": "第六十九章",
+      "summary": "夜里徐凤年与魏叔阳、青鸟前往阴阳亭，借火把和月光绘制山河地势。",
+      "certainty": "原文明确；具体方位未知",
+      "detail": "从废观院中离开往亭，路程、方位未写明。亭与后文驻鹤亭、前文仙鹤亭均不作同一地点处理。",
+      "evidence": [
+        {
+          "chapter": 69,
+          "paragraph": 16,
+          "anchor": "前往那座视野开阔的阴阳亭",
+          "claim": "提出前往阴阳亭"
+        },
+        {
+          "chapter": 69,
+          "paragraph": 18,
+          "anchor": "各自持了火把在前带路",
+          "claim": "三人夜间前往"
+        },
+        {
+          "chapter": 69,
+          "paragraph": 25,
+          "anchor": "借着月辉远眺青城山脉",
+          "claim": "亭中远眺"
+        },
+        {
+          "chapter": 69,
+          "paragraph": 27,
+          "anchor": "细致描绘北凉后的一切山河地势",
+          "claim": "在亭作图"
+        }
+      ]
+    },
+    {
+      "id": "return-temple",
+      "title": "晨曦后回到道观",
+      "subtitle": "次日清晨 · 返回",
+      "place": "temple",
+      "chapter": "第六十九至七十章",
+      "summary": "徐凤年在亭中一直到晨曦，随后离亭；第 70 章写他在道观见到姜泥并吃早饭。",
+      "certainty": "原文明确先后；相对日次",
+      "detail": "由一宿、晨曦、离亭及道观早饭连读，可判断从亭中回到道观；不假设确切用时或返回路线。",
+      "evidence": [
+        {
+          "chapter": 69,
+          "paragraph": 36,
+          "anchor": "一宿不睡",
+          "claim": "魏叔阳守了一夜"
+        },
+        {
+          "chapter": 69,
+          "paragraph": 39,
+          "anchor": "第一抹晨曦上身",
+          "claim": "徐凤年在亭迎晨曦"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 3,
+          "anchor": "徐凤年离开亭子",
+          "claim": "晨后离亭"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 5,
+          "anchor": "在道观中看到",
+          "claim": "回到道观"
+        }
+      ]
+    },
+    {
+      "id": "huagai-meeting",
+      "title": "华盖峰山腰重逢",
+      "subtitle": "道观早饭后 · 山路",
+      "place": "huagai",
+      "chapter": "第七十章",
+      "summary": "队伍绕山，过前山门两座峰，到华盖峰山腰，徐凤年与小山楂重逢。",
+      "certainty": "原文明确",
+      "detail": "前山门两座峰是行进顺序，不额外推定它们与道观、青羊宫的距离或方向。",
+      "evidence": [
+        {
+          "chapter": 70,
+          "paragraph": 8,
+          "anchor": "过了青城前山门两座峰",
+          "claim": "经过前山门两座峰"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 8,
+          "anchor": "到了华盖峰山腰",
+          "claim": "到华盖峰山腰"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 13,
+          "anchor": "小山楂",
+          "claim": "相认"
+        }
+      ]
+    },
+    {
+      "id": "stream-meal",
+      "title": "随老孟头到溪畔",
+      "subtitle": "华盖峰山腰之后 · 临水之地",
+      "place": "stream",
+      "chapter": "第七十章",
+      "summary": "徐凤年请老孟头找临水处吃饭；老孟头领众人到有茅屋的临水之地。",
+      "certainty": "原文明确；地点名称未知",
+      "detail": "这处临水茅屋没有明确地名，亦无证据表明就是废旧道观或阴阳亭；本轮以此为终点。",
+      "evidence": [
+        {
+          "chapter": 70,
+          "paragraph": 21,
+          "anchor": "拣个靠水的地儿",
+          "claim": "提出找临水地"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 27,
+          "anchor": "老孟头领路到了",
+          "claim": "到达临水茅屋"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 29,
+          "anchor": "徐凤年坐在溪畔石子上",
+          "claim": "在溪畔停留"
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "origin",
+      "title": "出发城池 → 雍州北边境",
+      "kind": "行程估计",
+      "summary": "出城不久，叙述称距雍州北边境还有一日行程。该估计不是精确里程，也不证明实际行走恰好一天。",
+      "evidence": [
+        {
+          "chapter": 54,
+          "paragraph": 31,
+          "anchor": "距离雍州北边境还有一日行程",
+          "claim": "出城后的行程估计"
+        }
+      ]
+    },
+    {
+      "id": "ying-location",
+      "title": "颖椽位于雍州北面",
+      "kind": "行政与相对方位",
+      "summary": "颖椽县城在雍州北面；后文说它离北凉较近。没有可还原精确坐标或边界的依据。",
+      "evidence": [
+        {
+          "chapter": 57,
+          "paragraph": 9,
+          "anchor": "雍州北面的颖椽县城",
+          "claim": "颖椽所在区域"
+        },
+        {
+          "chapter": 62,
+          "paragraph": 1,
+          "anchor": "毕竟离北凉过于接近了点",
+          "claim": "靠近北凉的叙述"
+        }
+      ]
+    },
+    {
+      "id": "officials",
+      "title": "迎候点在颖椽城外三十里",
+      "kind": "距离 · 官员视角",
+      "summary": "地方官员出城三十里候迎；队伍改走小道，此距离不能套到徐凤年的路线或遇袭地点上。",
+      "evidence": [
+        {
+          "chapter": 57,
+          "paragraph": 9,
+          "anchor": "都出城三十里",
+          "claim": "官员候迎距离"
+        },
+        {
+          "chapter": 59,
+          "paragraph": 51,
+          "anchor": "已抄小道抵达城门",
+          "claim": "队伍绕道抵达"
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "title": "官道 → 雍州边境小道 → 颖椽",
+      "kind": "相对先后",
+      "summary": "文本显示先行官道，进入雍州后因雨抄近路，在雍州边境小道遇袭，随后抵达颖椽；地点的叙事顺序不代表具体道路形状。",
+      "evidence": [
+        {
+          "chapter": 54,
+          "paragraph": 31,
+          "anchor": "徐凤年走的官道",
+          "claim": "官道"
+        },
+        {
+          "chapter": 57,
+          "paragraph": 7,
+          "anchor": "不走官道，抄了一条近路",
+          "claim": "雨中改道"
+        },
+        {
+          "chapter": 57,
+          "paragraph": 39,
+          "anchor": "雍州边境小道上",
+          "claim": "遭遇位置"
+        },
+        {
+          "chapter": 59,
+          "paragraph": 54,
+          "anchor": "领着到了雅士晋兰亭的私宅",
+          "claim": "抵达城内"
+        }
+      ]
+    },
+    {
+      "id": "wine-constraints",
+      "title": "酒摊靠近口水井",
+      "kind": "相对邻近 · 距离未知",
+      "summary": "酒摊靠近仙鹤亭旁的口水井；原文未说队伍进入仙鹤亭，也没有给出离颖椽的路程。",
+      "evidence": [
+        {
+          "chapter": 65,
+          "paragraph": 12,
+          "anchor": "看到路旁有酒摊",
+          "claim": "停在酒摊"
+        },
+        {
+          "chapter": 65,
+          "paragraph": 13,
+          "anchor": "离仙鹤亭边上的口水井很近",
+          "claim": "酒摊与口水井相近"
+        }
+      ]
+    },
+    {
+      "id": "temple-constraints",
+      "title": "入山后再往上约一里有道观",
+      "kind": "人物估计 · 路段限定",
+      "summary": "入山半个时辰后，徐凤年估计从当时位置往上一里是废观；吕钱塘探路确认。不能把它当作全段路程或实测距离。",
+      "evidence": [
+        {
+          "chapter": 67,
+          "paragraph": 18,
+          "anchor": "入山半个时辰",
+          "claim": "入山后经过时间"
+        },
+        {
+          "chapter": 67,
+          "paragraph": 20,
+          "anchor": "在往上一里路",
+          "claim": "人物对前方的估计"
+        },
+        {
+          "chapter": 67,
+          "paragraph": 24,
+          "anchor": "确有一座空落道观",
+          "claim": "探路确认"
+        }
+      ]
+    },
+    {
+      "id": "night-branch",
+      "title": "废观 ↔ 阴阳亭",
+      "kind": "夜间往返 · 方向未知",
+      "summary": "夜里从观院前往阴阳亭，晨后离亭并在道观见到姜泥；亭的方位与距离未知，地图不落点。",
+      "evidence": [
+        {
+          "chapter": 69,
+          "paragraph": 16,
+          "anchor": "前往那座视野开阔的阴阳亭",
+          "claim": "从院中前往"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 3,
+          "anchor": "徐凤年离开亭子",
+          "claim": "晨后离亭"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 5,
+          "anchor": "在道观中看到",
+          "claim": "回到道观"
+        }
+      ]
+    },
+    {
+      "id": "mountain-sequence",
+      "title": "前山门两座峰 → 华盖峰山腰 → 溪畔",
+      "kind": "相对先后 · 坐标未知",
+      "summary": "队伍沿道过前山门两峰到华盖峰山腰，再由老孟头引领至临水茅屋。未提供这几处的距离或坐标。",
+      "evidence": [
+        {
+          "chapter": 70,
+          "paragraph": 8,
+          "anchor": "过了青城前山门两座峰",
+          "claim": "过两峰后到华盖峰"
+        },
+        {
+          "chapter": 70,
+          "paragraph": 27,
+          "anchor": "老孟头领路到了",
+          "claim": "再到临水茅屋"
+        }
+      ]
+    }
+  ],
+  "official_chapters": {
+    "54": "https://read.zongheng.com/chapter/189169/3567839.html",
+    "56": "https://read.zongheng.com/chapter/189169/3573107.html",
+    "57": "https://read.zongheng.com/chapter/189169/3575618.html",
+    "58": "https://read.zongheng.com/chapter/189169/3577510.html",
+    "59": "https://read.zongheng.com/chapter/189169/3580502.html",
+    "64": "https://read.zongheng.com/chapter/189169/3594805.html",
+    "65": "https://read.zongheng.com/chapter/189169/3598465.html",
+    "67": "https://read.zongheng.com/chapter/189169/3600418.html",
+    "69": "https://read.zongheng.com/chapter/189169/3607824.html",
+    "70": "https://read.zongheng.com/chapter/189169/3609141.html",
+    "1": "https://read.zongheng.com/chapter/189169/3431546.html",
+    "14": "https://read.zongheng.com/chapter/189169/3431760.html",
+    "23": "https://read.zongheng.com/chapter/189169/3442172.html",
+    "33": "https://read.zongheng.com/chapter/189169/3481554.html",
+    "68": "https://read.zongheng.com/chapter/189169/3604625.html",
+    "87": "https://read.zongheng.com/chapter/189169/3700635.html",
+    "159": "https://read.zongheng.com/chapter/189169/4195725.html",
+    "6": "https://read.zongheng.com/chapter/189169/3431703.html",
+    "22": "https://read.zongheng.com/chapter/189169/3438321.html",
+    "43": "https://read.zongheng.com/chapter/189169/3517053.html",
+    "82": "https://read.zongheng.com/chapter/189169/3669194.html",
+    "84": "https://read.zongheng.com/chapter/189169/3679143.html"
+  }
+}

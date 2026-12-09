@@ -1,0 +1,8 @@
+{
+  "candidate_count": 3015,
+  "sample_reviewed": 3015,
+  "without_sample": 0,
+  "scope": "每个候选只有样例判断或已核地图关联；不是每次出现均已核读，提取规则也遗漏低频和未匹配的地名。",
+  "paragraph_records": 38501,
+  "records_with_review_reference": 3027
+}
