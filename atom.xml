@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, Prayer</rights>
   <subtitle>后端 / Java / 架构 / 技术笔记</subtitle>
   <title>Prayer的数字城堡</title>
-  <updated>2026-12-09T04:56:14.465Z</updated>
+  <updated>2026-12-09T04:59:15.805Z</updated>
   <entry>
     <author>
       <name>Prayer</name>
@@ -28,7 +28,7 @@
     <published>2026-12-02T16:00:00.000Z</published>
     <summary>Addy Osmani 文章的阅读摘要：用更大的目标重新设计 Agent 工作流，把重点从单纯提速转向经过验证的产出，并识别验证、决策与止损这三大瓶颈。</summary>
     <title>你的野心是你 Agent 的瓶颈</title>
-    <updated>2026-12-09T04:56:14.465Z</updated>
+    <updated>2026-12-09T04:59:15.805Z</updated>
   </entry>
   <entry>
     <author>
@@ -46,7 +46,7 @@
     <published>2026-11-17T16:00:00.000Z</published>
     <summary>按实际问题整理数字生命卡兹克分享的提示词与使用方法，涵盖学习、研究、决策、工作及自我探索。</summary>
     <title>把问题交给 AI 之前，先选对提问方式：数字生命卡兹克提示词使用指南</title>
-    <updated>2026-12-09T04:56:14.465Z</updated>
+    <updated>2026-12-09T04:59:15.805Z</updated>
   </entry>
   <entry>
     <author>
@@ -64,7 +64,7 @@
     <published>2026-11-17T16:00:00.000Z</published>
     <summary>从高度、深度和广度重新设计 AI 工作任务，提供 11 个可改写的提示词模板。</summary>
     <title>让 AI 承担更大的任务：从交付物走向结果的 11 个提示词模板</title>
-    <updated>2026-12-09T04:56:14.465Z</updated>
+    <updated>2026-12-09T04:59:15.805Z</updated>
   </entry>
   <entry>
     <author>
@@ -83,7 +83,7 @@
     <published>2026-11-10T16:00:00.000Z</published>
     <summary>Simon Willison 解释为什么与编码 Agent 开始新会话时，应先让它运行测试：熟悉测试套件、了解项目规模，并为后续改动建立测试习惯。</summary>
     <title>【译】先运行测试</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.805Z</updated>
   </entry>
   <entry>
     <author>
@@ -104,7 +104,7 @@
     <published>2026-11-08T16:00:00.000Z</published>
     <summary>从静态代码结构、全局知识图谱与业务意图三个层面，对比 CodeGraph、GitNexus、Graphify 与 LLM-Wiki，讨论个人项目、团队协作及遗留系统重构的落地方式与能力边界。</summary>
     <title>现代 AI 驱动研发：如何让 3 年老系统对 AI 更友好？CodeGraph、GitNexus、Graphify 与 LLM-Wiki 的完美组合拳</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.805Z</updated>
   </entry>
   <entry>
     <author>
@@ -123,7 +123,7 @@
     <published>2026-11-04T16:00:00.000Z</published>
     <summary>Mitchell Hashimoto 分享自己从怀疑到有效使用 AI 工具的六个步骤：使用 Agent、复现手工作业、在下班前启动任务、委托有把握的工作、构建 Harness，以及持续探索后台 Agent 工作流。</summary>
     <title>【译】我的 AI 使用之旅</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -142,15 +142,15 @@
     <published>2026-11-04T16:00:00.000Z</published>
     <summary>Sebastian Raschka 解析编码 Agent 的六大组件：实时仓库上下文、提示词与缓存复用、工具访问与使用、上下文膨胀控制、结构化会话记忆，以及有边界的子 Agent 委派，并与 OpenClaw 对比。</summary>
     <title>【译】编码 Agent 的组成部分</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.805Z</updated>
   </entry>
   <entry>
     <author>
       <name>Prayer</name>
     </author>
     <category term="AI" scheme="https://prayerlaputa.com/categories/AI/"/>
-    <category term="AI Agent" scheme="https://prayerlaputa.com/tags/AI-Agent/"/>
     <category term="Claude" scheme="https://prayerlaputa.com/tags/Claude/"/>
+    <category term="AI Agent" scheme="https://prayerlaputa.com/tags/AI-Agent/"/>
     <category term="提示词" scheme="https://prayerlaputa.com/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D/"/>
     <category term="工作流" scheme="https://prayerlaputa.com/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/"/>
     <content>
@@ -161,7 +161,7 @@
     <published>2026-11-02T16:00:00.000Z</published>
     <summary>Felix Rieseberg 从 Speed、Altitude、Depth 和 Range 四个维度，分享如何更有雄心地使用 AI：提升目标的抽象层次，采用专家的方法深入问题，并引入跨领域视角。</summary>
     <title>【译】如何更有雄心：写给使用模型的人类的教程</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -180,7 +180,7 @@
     <published>2026-11-02T16:00:00.000Z</published>
     <summary>Addy Osmani 谈 Agent 工作流中的批判性思维：识别认知卸载与认知投降，建立验证习惯、审查决策与假设，并为最终交付承担责任。</summary>
     <title>【译】当 Agent 承担工作时，如何保持批判性思维</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -203,7 +203,7 @@
     <published>2026-10-14T16:00:00.000Z</published>
     <summary>从 AI Agent 的核心概念出发，整理开源教程、主流开发框架与低代码平台，并给出从概念理解、动手实践到工程化的入门学习路线。</summary>
     <title>AI Agent 入门指南：从零到一掌握智能体开发与实践</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -224,7 +224,7 @@
     <published>2026-09-12T16:00:00.000Z</published>
     <summary>面向普通投资者整理一份覆盖股票、债券、外汇的分阶段理财学习书单，从财商启蒙、基础实操到价值投资与风险认知，帮助建立更完整的投资知识框架。</summary>
     <title>股债汇全领域的投资理财知识学习</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -240,7 +240,7 @@
     <published>2021-01-10T16:00:00.000Z</published>
     <summary>以centos为例，下载jar包，tar -zxvf xxx解压后，进入activemq解压文件夹，执行./bin/activemq console即可在shell前端启动，想。</summary>
     <title>如何部署activemq以及部署时遇到的相关问题</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -257,7 +257,7 @@
     <published>2020-12-28T16:00:00.000Z</published>
     <summary>介绍 Spring Cloud Gateway 的核心组成、请求处理流程，以及作为业务网关时的基本使用思路。</summary>
     <title>Spring Cloud Gateway 基础</title>
-    <updated>2026-12-09T04:56:14.464Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -274,7 +274,7 @@
     <published>2020-12-09T16:00:00.000Z</published>
     <summary>记录 Maven 编译大型项目时常用的简化命令，适合在打包阶段跳过测试、javadoc、RAT 和 checkstyle 等非关键环节。</summary>
     <title>maven编译大型项目时简化编译过程的命令</title>
-    <updated>2026-12-09T04:56:14.463Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -291,7 +291,7 @@
     <published>2020-12-01T16:00:00.000Z</published>
     <summary>记录在 CentOS 7.5 下通过二进制包部署 MySQL 并启动多个实例的基本过程，适合需要隔离端口与数据目录的场景。</summary>
     <title>CentOS 下如何启动 MySQL 多实例</title>
-    <updated>2026-12-09T04:56:14.463Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -307,7 +307,7 @@
     <published>2020-11-26T16:00:00.000Z</published>
     <summary>记录使用 Sysbench 对 MySQL 进行基准测试的环境、常用命令与执行过程，适合做数据库性能摸底与简单对比。</summary>
     <title>使用 Sysbench 对 MySQL 进行基准测试</title>
-    <updated>2026-12-09T04:56:14.463Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -324,7 +324,7 @@
     <published>2020-11-24T16:00:00.000Z</published>
     <summary>解释为什么同一个类内部方法互调会绕过 Spring 代理，从而导致 @Transactional 等 AOP 注解失效，并给出常见解决方案。</summary>
     <title>Spring 中同类内部调用导致 AOP 失效的解决方案（如 @Transactional 失效）</title>
-    <updated>2026-12-09T04:56:14.463Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -341,7 +341,7 @@
     <published>2020-11-19T16:00:00.000Z</published>
     <summary>记录自定义注解中使用 @AliasFor 时容易踩到的取值问题，并说明如何通过 Spring 注解工具正确读取别名属性。</summary>
     <title>Spring 自定义注解使用 @AliasFor 时默认值无法被覆盖</title>
-    <updated>2026-12-09T04:56:14.463Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -357,7 +357,7 @@
     <published>2020-10-21T16:00:00.000Z</published>
     <summary>在raft中，服务器节点共有3种状态（或者说角色）：。</summary>
     <title>分布式一致性与共识之（一）Raft</title>
-    <updated>2026-12-09T04:56:14.463Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
   <entry>
     <author>
@@ -375,6 +375,6 @@
     <published>2020-09-28T16:00:00.000Z</published>
     <summary>从服务注册、心跳处理、自我保护到集群同步，梳理 Eureka Server 的核心实现逻辑。</summary>
     <title>源码分析之 Eureka 服务端源码解析</title>
-    <updated>2026-12-09T04:56:14.463Z</updated>
+    <updated>2026-12-09T04:59:15.804Z</updated>
   </entry>
 </feed>
