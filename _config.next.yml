@@ -11,6 +11,7 @@ menu:
   Tags: /tags/ || fa fa-tags
   Archives: /archives/ || fa fa-archive
   Timelines: /timelines/ || fa fa-calendar
+  雪中世界: /snowy-realm/ || fa fa-map
 
 menu_settings:
   icons: true

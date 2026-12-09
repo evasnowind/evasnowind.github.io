@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - master
+  repository_dispatch:
+    types: [atlas-updated]
+  workflow_dispatch:
+
+# One publisher for all triggers; newer builds replace obsolete pending builds.
+concurrency:
+  group: hexo-pages-deploy
+  cancel-in-progress: true
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -11,10 +19,29 @@ env:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write
     steps:
-      - name: Checkout
+      - name: Checkout blog
         uses: actions/checkout@v4
+
+      - name: Check atlas access token
+        env:
+          ATLAS_TOKEN: ${{ secrets.ATLAS_REPO_READ_TOKEN }}
+        run: |
+          if [ -z "$ATLAS_TOKEN" ]; then
+            echo "Missing ATLAS_REPO_READ_TOKEN secret" >&2
+            exit 1
+          fi
+
+      - name: Checkout private atlas repository
+        uses: actions/checkout@v4
+        with:
+          repository: evasnowind/idea-incubator
+          ref: master
+          token: ${{ secrets.ATLAS_REPO_READ_TOKEN }}
+          path: .atlas-input
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -27,6 +54,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
+
+      - name: Prepare atlas
+        run: node tools/sync-atlas.mjs .atlas-input/atlas-of-the-snowy-realm source/snowy-realm
 
       - name: Build
         run: npx hexo generate

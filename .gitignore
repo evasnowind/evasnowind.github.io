@@ -6,3 +6,7 @@ node_modules/
 public/
 .deploy*/
 _multiconfig.yml
+
+# Generated from the private atlas repository during deployment
+source/snowy-realm/
+.atlas-input/
