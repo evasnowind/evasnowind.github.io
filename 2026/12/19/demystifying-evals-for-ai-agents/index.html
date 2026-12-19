@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"prayerlaputa.com","root":"/","images":"/images","scheme":"Gemini","darkmode":false,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":2,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Anthropic 系统介绍 AI Agent 的评估设计，涵盖任务与评分器、不同类型 Agent 的评估、pass@k 与 pass^k、从零搭建评估的九个步骤，以及长期维护和框架选择。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="【译】AI Agent 评估详解">
+<meta property="og:url" content="https://prayerlaputa.com/2026/12/19/demystifying-evals-for-ai-agents/index.html">
+<meta property="og:site_name" content="Prayer的数字城堡">
+<meta property="og:description" content="Anthropic 系统介绍 AI Agent 的评估设计，涵盖任务与评分器、不同类型 Agent 的评估、pass@k 与 pass^k、从零搭建评估的九个步骤，以及长期维护和框架选择。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://assets.claude.com/bd42e7b2f3e9bb5218142796d3ede4816588dec0.png?w=2560&q=70&fm=webp&fit=max">
+<meta property="og:image" content="https://assets.claude.com/0205b36f9639fc27f2f6566f73cb56b06f59d555.png?w=2560&q=70&fm=webp&fit=max">
+<meta property="og:image" content="https://assets.claude.com/3ddac5be07a0773922ec9df06afec55922f8194a.png?w=2560&q=70&fm=webp&fit=max">
+<meta property="og:image" content="https://assets.claude.com/0db40cc0e14402222a179fc6297b9c8818e97c8a.png?w=2560&q=70&fm=webp&fit=max">
+<meta property="og:image" content="https://assets.claude.com/b77b8dbb7c2e57f063fbc8a087a853d5809b74b0.png?w=2560&q=70&fm=webp&fit=max">
+<meta property="article:published_time" content="2026-12-18T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T14:17:02.372Z">
+<meta property="article:author" content="Prayer">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Evals">
+<meta property="article:tag" content="工程实践">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://assets.claude.com/bd42e7b2f3e9bb5218142796d3ede4816588dec0.png?w=2560&q=70&fm=webp&fit=max">
+
+
+<link rel="canonical" href="https://prayerlaputa.com/2026/12/19/demystifying-evals-for-ai-agents/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://prayerlaputa.com/2026/12/19/demystifying-evals-for-ai-agents/","path":"/2026/12/19/demystifying-evals-for-ai-agents/","title":"【译】AI Agent 评估详解"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>【译】AI Agent 评估详解 | Prayer的数字城堡</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="shortcut icon" href="/favicon.ico">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8399438515622764"
+        crossorigin="anonymous"></script>
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Prayer的数字城堡" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Prayer的数字城堡</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">后端 / Java / 架构 / 技术笔记</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-start-here"><a href="/start-here/" rel="section"><i class="fa fa-compass fa-fw"></i>Start Here</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li><li class="menu-item menu-item-timelines"><a href="/timelines/" rel="section"><i class="fa fa-calendar fa-fw"></i>Timelines</a></li><li class="menu-item menu-item-雪中世界"><a href="/snowy-realm/" rel="section"><i class="fa fa-map fa-fw"></i>雪中世界</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%95%E8%A8%80"><span class="nav-number">1.</span> <span class="nav-text">引言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E9%A1%B9%E8%AF%84%E4%BC%B0%E7%9A%84%E7%BB%93%E6%9E%84"><span class="nav-number">2.</span> <span class="nav-text">一项评估的结构</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%9E%84%E5%BB%BA%E8%AF%84%E4%BC%B0%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">为什么要构建评估？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E8%AF%84%E4%BC%B0-AI-Agent"><span class="nav-number">4.</span> <span class="nav-text">如何评估 AI Agent</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Agent-%E8%AF%84%E5%88%86%E5%99%A8%E7%9A%84%E7%B1%BB%E5%9E%8B"><span class="nav-number">4.1.</span> <span class="nav-text">Agent 评分器的类型</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9F%BA%E4%BA%8E%E4%BB%A3%E7%A0%81%E7%9A%84%E8%AF%84%E5%88%86%E5%99%A8%EF%BC%88Code-based-graders%EF%BC%89"><span class="nav-number">4.1.1.</span> <span class="nav-text">基于代码的评分器（Code-based graders）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9F%BA%E4%BA%8E%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%AF%84%E5%88%86%E5%99%A8%EF%BC%88Model-based-graders%EF%BC%89"><span class="nav-number">4.1.2.</span> <span class="nav-text">基于模型的评分器（Model-based graders）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BA%BA%E5%B7%A5%E8%AF%84%E5%88%86%EF%BC%88Human-graders%EF%BC%89"><span class="nav-number">4.1.3.</span> <span class="nav-text">人工评分（Human graders）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%8A%9B%E8%AF%84%E4%BC%B0%E4%B8%8E%E5%9B%9E%E5%BD%92%E8%AF%84%E4%BC%B0"><span class="nav-number">4.2.</span> <span class="nav-text">能力评估与回归评估</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%84%E4%BC%B0%E7%BC%96%E7%A0%81-Agent"><span class="nav-number">4.3.</span> <span class="nav-text">评估编码 Agent</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%A4%BA%E4%BE%8B%EF%BC%9A%E4%B8%80%E9%A1%B9%E5%81%87%E8%AE%BE%E7%9A%84%E7%BC%96%E7%A0%81-Agent-%E8%AF%84%E4%BC%B0"><span class="nav-number">4.3.1.</span> <span class="nav-text">示例：一项假设的编码 Agent 评估</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%84%E4%BC%B0%E5%AF%B9%E8%AF%9D-Agent"><span class="nav-number">4.4.</span> <span class="nav-text">评估对话 Agent</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%A4%BA%E4%BE%8B%EF%BC%9A%E4%B8%80%E9%A1%B9%E5%81%87%E8%AE%BE%E7%9A%84%E5%AF%B9%E8%AF%9D-Agent-%E8%AF%84%E4%BC%B0"><span class="nav-number">4.4.1.</span> <span class="nav-text">示例：一项假设的对话 Agent 评估</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%84%E4%BC%B0%E7%A0%94%E7%A9%B6-Agent"><span class="nav-number">4.5.</span> <span class="nav-text">评估研究 Agent</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%BF%E7%94%A8-Agent"><span class="nav-number">4.6.</span> <span class="nav-text">计算机使用 Agent</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3-Agent-%E8%AF%84%E4%BC%B0%E4%B8%AD%E7%9A%84%E9%9D%9E%E7%A1%AE%E5%AE%9A%E6%80%A7"><span class="nav-number">4.7.</span> <span class="nav-text">如何理解 Agent 评估中的非确定性</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E%E9%9B%B6%E5%88%B0%E4%B8%80%EF%BC%9A%E6%9E%84%E5%BB%BA%E4%BC%98%E7%A7%80-Agent-%E8%AF%84%E4%BC%B0%E7%9A%84%E8%B7%AF%E7%BA%BF%E5%9B%BE"><span class="nav-number">5.</span> <span class="nav-text">从零到一：构建优秀 Agent 评估的路线图</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E5%88%9D%E5%A7%8B%E8%AF%84%E4%BC%B0%E6%95%B0%E6%8D%AE%E9%9B%86%E6%94%B6%E9%9B%86%E4%BB%BB%E5%8A%A1"><span class="nav-number">5.1.</span> <span class="nav-text">为初始评估数据集收集任务</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%BE%E8%AE%A1%E8%AF%84%E4%BC%B0-Harness-%E4%B8%8E%E8%AF%84%E5%88%86%E5%99%A8"><span class="nav-number">5.2.</span> <span class="nav-text">设计评估 Harness 与评分器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%95%BF%E6%9C%9F%E7%BB%B4%E6%8A%A4%E5%92%8C%E4%BD%BF%E7%94%A8%E8%AF%84%E4%BC%B0"><span class="nav-number">5.3.</span> <span class="nav-text">长期维护和使用评估</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E5%90%88%E5%85%B6%E4%BB%96%E6%96%B9%E6%B3%95%EF%BC%8C%E5%85%A8%E9%9D%A2%E7%90%86%E8%A7%A3-Agent"><span class="nav-number">6.</span> <span class="nav-text">结合其他方法，全面理解 Agent</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%90%86%E8%A7%A3-AI-Agent-%E8%A1%A8%E7%8E%B0%E7%9A%84%E5%90%84%E7%A7%8D%E6%96%B9%E6%B3%95%E6%A6%82%E8%A7%88"><span class="nav-number">6.1.</span> <span class="nav-text">理解 AI Agent 表现的各种方法概览</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">7.</span> <span class="nav-text">结语</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95%EF%BC%9A%E8%AF%84%E4%BC%B0%E6%A1%86%E6%9E%B6"><span class="nav-number">8.</span> <span class="nav-text">附录：评估框架</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Prayer"
+      src="/images/avatar-150.png">
+  <p class="site-author-name" itemprop="name">Prayer</p>
+  <div class="site-description" itemprop="description">Prayer 的个人技术博客，记录 Java、Spring、MySQL、Redis、Linux、架构与成长思考。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">212</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">24</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">78</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/evasnowind" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;evasnowind" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:evasnowind@sina.com" title="E-Mail → mailto:evasnowind@sina.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+<div class="site-ad site-ad-sidebar" aria-label="广告">
+  <div class="site-ad-label">广告</div>
+  <template>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8399438515622764"
+         data-ad-slot="2923003110"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </template>
+</div>
+
+
+        </div>
+      </div>
+    </div>
+
+    
+        <div class="sidebar-inner sidebar-post-related">
+          <div class="animated">
+              <div class="links-of-blogroll-title"><i class="fa fa-signs-post fa-fw"></i>
+    相关文章
+  </div>
+  <ul class="popular-posts">
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2026/11/11/first-run-the-tests/" rel="bookmark">
+        <time class="popular-posts-time">2026-11-11</time>
+        <br>
+      【译】先运行测试
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2026/10/14/2026-10-15_AI_Agent%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E9%9B%B6%E5%88%B0%E4%B8%80%E6%8E%8C%E6%8F%A1%E6%99%BA%E8%83%BD%E4%BD%93%E5%BC%80%E5%8F%91%E4%B8%8E%E5%AE%9E%E8%B7%B5/" rel="bookmark">
+        <time class="popular-posts-time">2026-10-15</time>
+        <br>
+      AI Agent 入门指南：从零到一掌握智能体开发与实践
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2026/11/05/my-ai-adoption-journey/" rel="bookmark">
+        <time class="popular-posts-time">2026-11-05</time>
+        <br>
+      【译】我的 AI 使用之旅
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2026/11/05/components-of-a-coding-agent/" rel="bookmark">
+        <time class="popular-posts-time">2026-11-05</time>
+        <br>
+      【译】编码 Agent 的组成部分
+      </a>
+    </li>
+    <li class="popular-posts-item">
+      <a class="popular-posts-link" href="/2026/11/03/critical-thinking-when-agents-do-the-work/" rel="bookmark">
+        <time class="popular-posts-time">2026-11-03</time>
+        <br>
+      【译】当 Agent 承担工作时，如何保持批判性思维
+      </a>
+    </li>
+  </ul>
+
+          </div>
+        </div>
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://prayerlaputa.com/2026/12/19/demystifying-evals-for-ai-agents/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar-150.png">
+      <meta itemprop="name" content="Prayer">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Prayer的数字城堡">
+      <meta itemprop="description" content="Prayer 的个人技术博客，记录 Java、Spring、MySQL、Redis、Linux、架构与成长思考。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="【译】AI Agent 评估详解 | Prayer的数字城堡">
+      <meta itemprop="description" content="Anthropic 系统介绍 AI Agent 的评估设计，涵盖任务与评分器、不同类型 Agent 的评估、pass@k 与 pass^k、从零搭建评估的九个步骤，以及长期维护和框架选择。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          【译】AI Agent 评估详解
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026-12-19 00:00:00 / 修改时间：22:17:02" itemprop="dateCreated datePublished" datetime="2026-12-19T00:00:00+08:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/AI/" itemprop="url" rel="index"><span itemprop="name">AI</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>11k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>41 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">Anthropic 系统介绍 AI Agent 的评估设计，涵盖任务与评分器、不同类型 Agent 的评估、pass@k 与 pass^k、从零搭建评估的九个步骤，以及长期维护和框架选择。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原文：Anthropic，<a target="_blank" rel="noopener" href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a>，发表于 2026 年 1 月 9 日。本文为中文译文，保留关键术语、外部链接、图表和代码；文中的“我们”指原文作者团队。</p>
+</blockquote>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#introduction">引言</a></li>
+<li><a href="#the-structure-of-an-evaluation">一项评估的结构</a></li>
+<li><a href="#why-build-evaluations">为什么要构建评估？</a></li>
+<li><a href="#how-to-evaluate-ai-agents-">如何评估 AI Agent</a></li>
+<li><a href="#going-from-zero-to-one-a-roadmap-to-great-evals-for-agents">从零到一：构建优秀 Agent 评估的路线图</a></li>
+<li><a href="#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents">结合其他方法，全面理解 Agent</a></li>
+<li><a href="#conclusion">结语</a></li>
+<li><a href="#appendix-eval-frameworks">附录：评估框架</a></li>
+</ul>
+<p><a id="introduction"></a></p>
+<h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p>好的评估能够帮助团队更有信心地交付 AI Agent。没有评估，团队很容易陷入被动应对的循环：直到生产环境中才发现问题，而修好一个故障，又引发其他故障。评估（evals）能让问题和行为变化在影响用户之前显现出来，其价值也会在 Agent 的整个生命周期中不断累积。</p>
+<p>正如我们在<a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/building-effective-agents">《Building effective agents》</a>中介绍的，Agent 会跨越多轮交互运行：调用工具、修改状态，并根据中间结果调整行动。让 AI Agent 变得有用的那些能力——自主性、智能和灵活性——也同时增加了评估它们的难度。</p>
+<p>通过内部实践，以及与处在 Agent 开发前沿的客户合作，我们学会了如何为 Agent 设计更严谨、更有用的评估。下面这些方法，已经在多种 Agent 架构和真实部署场景中发挥了作用。</p>
+<span id="more"></span>
+
+<p><a id="the-structure-of-an-evaluation"></a></p>
+<h2 id="一项评估的结构"><a href="#一项评估的结构" class="headerlink" title="一项评估的结构"></a>一项评估的结构</h2><p>评估（evaluation，简称 eval）就是对 AI 系统进行测试：给 AI 一个输入，然后对它的输出应用评分逻辑，以衡量是否成功。本文关注的是自动化评估：它们可以在开发过程中运行，无须真实用户参与。</p>
+<p>单轮评估比较直接：一个提示词、一个回答，以及一套评分逻辑。对于早期 LLM，单轮、非 Agent 式的评估是主要方法。随着 AI 能力增强，多轮评估也越来越常见。</p>
+<p><img src="https://assets.claude.com/bd42e7b2f3e9bb5218142796d3ede4816588dec0.png?w=2560&q=70&fm=webp&fit=max" alt="原文图 1"></p>
+<p><em>在简单评估中，Agent 处理提示词，评分器检查输出是否符合预期。在更复杂的多轮评估中，编码 Agent 会获得工具、任务——这里是构建一个 MCP server——以及运行环境，执行“Agent 循环”（工具调用和推理），并将实现结果写入环境。之后，通过单元测试对能够工作的 MCP server 进行评分验证。</em></p>
+<p>Agent 评估更加复杂。Agent 在多轮交互中使用工具，修改环境状态，并随时调整行动，这意味着错误可能传播、叠加。前沿模型还可能找到创造性的解法，超出静态评估的边界。例如，Opus 4.5 在解决 <a target="_blank" rel="noopener" href="https://github.com/sierra-research/tau2-bench">𝜏2-bench</a> 中一道预订航班的题目时，<a target="_blank" rel="noopener" href="https://www.anthropic.com/news/claude-opus-4-5">发现了</a>政策中的一个漏洞。按照评估原本的写法，它“失败”了，但它实际上为用户找到了一个更好的解决方案。</p>
+<p>在构建 Agent 评估时，我们使用以下定义：</p>
+<ul>
+<li><strong>任务（task，也称 problem 或 test case）</strong>：一项具有明确输入和成功标准的独立测试。</li>
+<li><strong>试次（trial）</strong>：对一项任务的每一次尝试。由于模型在不同运行中的输出会变化，我们会执行多个试次，以获得更稳定的结果。</li>
+<li><strong>评分器（grader）</strong>：对 Agent 表现的某个方面进行评分的逻辑。一项任务可以包含多个评分器，每个评分器又可以包含多条断言（assertions，有时也称 checks）。</li>
+<li><strong>运行记录（transcript，也称 trace 或 trajectory）</strong>：一次试次的完整记录，包括输出、工具调用、推理、中间结果，以及其他交互。对于 Anthropic API，它就是评估运行结束时完整的 <code>messages</code> 数组，包含评估期间对 API 的全部调用及所有返回的响应。</li>
+<li><strong>结果状态（outcome）</strong>：试次结束时环境中的最终状态。一个航班预订 Agent 可能在运行记录末尾说“您的航班已预订”，但结果状态要看环境的 SQL 数据库中是否确实存在预订记录。</li>
+<li><strong>评估 Harness（evaluation harness）</strong>：端到端运行评估的基础设施。它提供指令和工具，并发运行任务，记录所有步骤，为输出评分，并汇总结果。</li>
+<li><strong>Agent Harness（或 scaffold，支撑框架）</strong>：使模型能够作为 Agent 行动的系统，负责处理输入、编排工具调用并返回结果。当我们评估“一个 Agent”时，评估的是 Harness 与模型协同工作的整体。例如，<a target="_blank" rel="noopener" href="https://claude.com/product/claude-code">Claude Code</a> 是一个灵活的 Agent Harness。我们通过 <a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/agent-sdk/overview">Agent SDK</a> 使用其核心原语，构建了自己的<a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长时间运行 Agent Harness</a>。</li>
+<li><strong>评估套件（evaluation suite）</strong>：一组用于衡量特定能力或行为的任务。套件中的任务通常具有共同的大方向。例如，客户支持评估套件可能会测试退款、取消和升级处理等场景。</li>
+</ul>
+<p><img src="https://assets.claude.com/0205b36f9639fc27f2f6566f73cb56b06f59d555.png?w=2560&q=70&fm=webp&fit=max" alt="原文图 2"></p>
+<p><em>Agent 评估的组成部分。</em></p>
+<p><a id="why-build-evaluations"></a></p>
+<h2 id="为什么要构建评估？"><a href="#为什么要构建评估？" class="headerlink" title="为什么要构建评估？"></a>为什么要构建评估？</h2><p>团队刚开始开发 Agent 时，依靠手动测试、<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Eating_your_own_dog_food">内部试用（dogfooding）</a>和直觉，往往就能推进得相当远。更严谨的评估甚至可能显得像是拖慢交付的额外负担。但过了早期原型阶段，一旦 Agent 进入生产环境并开始扩大规模，没有评估的开发方式就会逐渐失效。</p>
+<p>转折点往往出现在用户反馈“改完以后，Agent 感觉变差了”的时候。团队此时就像在“盲飞”，除了猜测和试错，没有其他验证方法。缺少评估，调试就只能被动应对：等待投诉、手动复现、修复 bug，然后希望其他地方没有退化。团队既无法区分真实回归与噪声，也无法在发布前针对数百种场景自动测试变更，或衡量改进幅度。</p>
+<p>我们多次见过这样的演进过程。例如，Claude Code 最初依靠 Anthropic 员工和外部用户的反馈快速迭代。后来，我们加入了评估：先从简洁性、文件编辑等较窄的领域开始，再扩展到过度工程化等更复杂的行为。这些评估帮助我们发现问题、指导改进，并让研究与产品之间的协作更聚焦。结合生产监控、A&#x2F;B 测试、用户研究等手段，评估为持续改进不断扩展的 Claude Code 提供了信号。</p>
+<p>在 Agent 生命周期的任何阶段，编写评估都有价值。早期，它迫使产品团队明确 Agent 的成功标准；后期，它则帮助团队维持一致的质量门槛。</p>
+<p><a target="_blank" rel="noopener" href="https://www.descript.com/">Descript</a> 的 Agent 帮助用户编辑视频，因此，他们围绕成功编辑流程的三个维度构建评估：不要弄坏已有内容、完成我要求的事情，并且把它做好。他们从人工评分逐步转向 LLM 评分器，由产品团队定义标准，并定期进行人工校准。现在，他们会定期运行两套独立的套件，分别用于质量基准测试和回归测试。<a target="_blank" rel="noopener" href="https://bolt.new/">Bolt</a> 的 AI 团队开始得更晚，当时他们已经拥有一个被广泛使用的 Agent。在三个月内，他们构建了一套评估系统：运行 Agent 并通过静态分析为输出评分，使用浏览器 Agent 测试应用，再通过 LLM 裁判评估指令遵循等行为。</p>
+<p>有些团队在开发之初就创建评估；另一些则等到规模扩大、评估成为改进 Agent 的瓶颈时才补上。评估在 Agent 开发初期尤其有用，因为它能显式编码预期行为。两位工程师阅读同一份初始规格说明，可能对 AI 应该如何处理边界情况产生不同理解。评估套件可以消除这种歧义。无论何时创建，评估都能帮助加快开发。</p>
+<p>评估还会影响你采用新模型的速度。更强大的模型发布后，没有评估的团队可能需要花数周测试；而有评估的竞争对手，可以迅速确定模型的优势，调整提示词，并在几天内完成升级。</p>
+<p>一旦有了评估，基线和回归测试也就随之建立起来：你可以在一组固定任务上跟踪延迟、token 用量、单任务成本和错误率。评估还能成为产品团队与研究团队之间信息密度最高的沟通渠道，为研究人员定义可以优化的指标。显然，评估的收益远不止跟踪回归与改进。由于成本在一开始就清晰可见，而收益要在之后逐渐累积，人们很容易忽视它的复利价值。</p>
+<p><a id="how-to-evaluate-ai-agents-"></a></p>
+<h2 id="如何评估-AI-Agent"><a href="#如何评估-AI-Agent" class="headerlink" title="如何评估 AI Agent"></a>如何评估 AI Agent</h2><p>如今，我们看到几类常见 Agent 已经实现规模化部署，包括编码 Agent、研究 Agent、计算机使用 Agent 和对话 Agent。每一类都可能应用于多种行业，但可以使用相似的技术进行评估。你不必从头发明一套评估方法。下面介绍几类 Agent 已经验证有效的评估技术。可以把它们作为基础，再扩展到自己的领域。</p>
+<p><a id="types-of-graders-for-agents"></a></p>
+<h3 id="Agent-评分器的类型"><a href="#Agent-评分器的类型" class="headerlink" title="Agent 评分器的类型"></a>Agent 评分器的类型</h3><p>Agent 评估通常结合三类评分器：基于代码的评分器、基于模型的评分器，以及人工评分。每个评分器评估运行记录或结果状态中的一部分。有效评估设计的一个关键，是为要完成的工作选择合适的评分器。</p>
+<h4 id="基于代码的评分器（Code-based-graders）"><a href="#基于代码的评分器（Code-based-graders）" class="headerlink" title="基于代码的评分器（Code-based graders）"></a>基于代码的评分器（Code-based graders）</h4><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>• 字符串匹配检查（精确匹配、regex、模糊匹配等）<br>• 二元测试（fail-to-pass、pass-to-pass）<br>• 静态分析（lint、类型、安全）<br>• 结果状态验证<br>• 工具调用验证（使用了哪些工具、参数是什么）<br>• 运行记录分析（交互轮数、token 用量）</td>
+<td>• 快速<br>• 成本低<br>• 客观<br>• 可复现<br>• 易于调试<br>• 能验证特定条件</td>
+<td>• 对不完全符合预期模式、但实际上有效的变体较为脆弱<br>• 难以把握细微差别<br>• 对某些更主观的任务，评估能力有限</td>
+</tr>
+</tbody></table>
+<h4 id="基于模型的评分器（Model-based-graders）"><a href="#基于模型的评分器（Model-based-graders）" class="headerlink" title="基于模型的评分器（Model-based graders）"></a>基于模型的评分器（Model-based graders）</h4><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>• 基于评分标准的打分（rubric-based scoring）<br>• 自然语言断言<br>• 成对比较（pairwise comparison）<br>• 基于参考答案的评估<br>• 多裁判共识（multi-judge consensus）</td>
+<td>• 灵活<br>• 可扩展<br>• 能捕捉细微差别<br>• 能处理开放式任务<br>• 能处理自由形式的输出</td>
+<td>• 非确定性<br>• 成本高于代码评分<br>• 需要用人工评分进行校准，以确保准确性</td>
+</tr>
+</tbody></table>
+<h4 id="人工评分（Human-graders）"><a href="#人工评分（Human-graders）" class="headerlink" title="人工评分（Human graders）"></a>人工评分（Human graders）</h4><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>• 领域专家审查（SME review）<br>• 众包判断<br>• 抽样检查<br>• A&#x2F;B 测试<br>• 标注者间一致性（inter-annotator agreement）</td>
+<td>• 具有黄金标准级的质量<br>• 与专家用户的判断一致<br>• 可用于校准基于模型的评分器</td>
+<td>• 成本高<br>• 速度慢<br>• 往往需要规模化地获取人类专家支持</td>
+</tr>
+</tbody></table>
+<p>对每项任务，可以采用加权评分——各评分器的组合得分必须达到阈值——也可以采用二元判定，即所有评分器都必须通过，或者将两者结合。</p>
+<p><a id="capability-vs-regression-evals"></a></p>
+<h3 id="能力评估与回归评估"><a href="#能力评估与回归评估" class="headerlink" title="能力评估与回归评估"></a>能力评估与回归评估</h3><p>能力评估（capability evals），或称“质量”评估，问的是：“这个 Agent 擅长做什么？”这类评估一开始应该具有较低的通过率，针对 Agent 还难以完成的任务，为团队提供一个明确的提升方向。</p>
+<p>回归评估（regression evals）问的是：“Agent 是否仍然能够处理过去能处理的所有任务？”其通过率应该接近 100%。它们用于防止能力倒退：分数下降，意味着某些地方出了问题，需要改进。在团队不断提升能力评估分数的同时，也必须运行回归评估，确保变更不会在其他地方引发问题。</p>
+<p>Agent 上线并经过优化之后，那些通过率已经很高的能力评估，可以“毕业”，成为持续运行、用于发现漂移的回归套件。曾经衡量“我们到底能不能做到”的任务，便转而衡量“我们还能不能可靠地做到”。</p>
+<p><a id="evaluating-coding-agents"></a></p>
+<h3 id="评估编码-Agent"><a href="#评估编码-Agent" class="headerlink" title="评估编码 Agent"></a>评估编码 Agent</h3><p>编码 Agent 会编写、测试和调试代码，像人类开发者一样浏览代码库、运行命令。对现代编码 Agent 进行有效评估，通常依赖定义清楚的任务、稳定的测试环境，以及针对生成代码的充分测试。</p>
+<p>确定性评分器（deterministic graders）很适合编码 Agent，因为软件通常比较容易判断：代码能否运行，测试能否通过？<a target="_blank" rel="noopener" href="https://www.swebench.com/SWE-bench/">SWE-bench Verified</a> 和 <a target="_blank" rel="noopener" href="https://www.tbench.ai/">Terminal-Bench</a> 这两个被广泛使用的编码 Agent 基准，都采用了这种思路。SWE-bench Verified 从流行 Python 仓库中选取 GitHub Issue 交给 Agent，再通过运行测试套件为解法评分；只有修复了原先失败的测试，同时没有破坏已有测试，解法才算通过。短短一年，LLM 在这项评估中的成绩就从 40% 提升到了超过 80%。Terminal-Bench 选择了另一条路线：测试端到端技术任务，例如从源码构建 Linux 内核，或者训练一个 ML 模型。</p>
+<p>一旦有了一组能够验证编码任务关键结果的通过&#x2F;失败测试，再对运行记录进行评分，往往也很有帮助。例如，基于启发式规则的代码质量检查，可以从“测试通过”之外的角度评估生成代码；配有明确评分标准的模型评分器，则可以评估 Agent 如何调用工具、如何与用户互动等行为。</p>
+<h4 id="示例：一项假设的编码-Agent-评估"><a href="#示例：一项假设的编码-Agent-评估" class="headerlink" title="示例：一项假设的编码 Agent 评估"></a>示例：一项假设的编码 Agent 评估</h4><p>考虑这样一项编码任务：Agent 必须修复一个认证绕过漏洞。如下方用于说明的 YAML 文件所示，可以结合评分器与指标来评估这个 Agent。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">task:</span></span><br><span class="line">  <span class="attr">id:</span> <span class="string">&quot;fix-auth-bypass_1&quot;</span></span><br><span class="line">  <span class="attr">desc:</span> <span class="string">&quot;Fix authentication bypass when password field is empty and ...&quot;</span></span><br><span class="line">  <span class="attr">graders:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">deterministic_tests</span></span><br><span class="line">      <span class="attr">required:</span> [<span class="string">test_empty_pw_rejected.py</span>, <span class="string">test_null_pw_rejected.py</span>]</span><br><span class="line">    <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">llm_rubric</span></span><br><span class="line">      <span class="attr">rubric:</span> <span class="string">prompts/code_quality.md</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">static_analysis</span></span><br><span class="line">      <span class="attr">commands:</span> [<span class="string">ruff</span>, <span class="string">mypy</span>, <span class="string">bandit</span>]</span><br><span class="line">    <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">state_check</span></span><br><span class="line">      <span class="attr">expect:</span></span><br><span class="line">        <span class="attr">security_logs:</span> &#123;<span class="attr">event_type:</span> <span class="string">&quot;auth_blocked&quot;</span>&#125;</span><br><span class="line">    <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">tool_calls</span></span><br><span class="line">      <span class="attr">required:</span></span><br><span class="line">        <span class="bullet">-</span> &#123;<span class="attr">tool:</span> <span class="string">read_file</span>, <span class="attr">params:</span> &#123;<span class="attr">path:</span> <span class="string">&quot;src/auth/*&quot;</span>&#125;&#125;</span><br><span class="line">        <span class="bullet">-</span> &#123;<span class="attr">tool:</span> <span class="string">edit_file</span>&#125;</span><br><span class="line">        <span class="bullet">-</span> &#123;<span class="attr">tool:</span> <span class="string">run_tests</span>&#125;</span><br><span class="line">  <span class="attr">tracked_metrics:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">transcript</span></span><br><span class="line">      <span class="attr">metrics:</span></span><br><span class="line">        <span class="bullet">-</span> <span class="string">n_turns</span></span><br><span class="line">        <span class="bullet">-</span> <span class="string">n_toolcalls</span></span><br><span class="line">        <span class="bullet">-</span> <span class="string">n_total_tokens</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">latency</span></span><br><span class="line">      <span class="attr">metrics:</span></span><br><span class="line">        <span class="bullet">-</span> <span class="string">time_to_first_token</span></span><br><span class="line">        <span class="bullet">-</span> <span class="string">output_tokens_per_sec</span></span><br><span class="line">        <span class="bullet">-</span> <span class="string">time_to_last_token</span></span><br></pre></td></tr></table></figure>
+
+<p>请注意，为了说明各种可能性，这个示例展示了完整范围的评分器。在实践中，编码评估通常依靠单元测试验证正确性，并使用 LLM 评分标准评估整体代码质量；其他评分器和指标，只在确有需要时添加。</p>
+<p><a id="evaluating-conversational-agents"></a></p>
+<h3 id="评估对话-Agent"><a href="#评估对话-Agent" class="headerlink" title="评估对话 Agent"></a>评估对话 Agent</h3><p>对话 Agent 会在客户支持、销售或辅导等领域与用户交互。与传统聊天机器人不同，它们会维护状态、使用工具，并在对话过程中采取行动。虽然编码 Agent 和研究 Agent 也可能与用户进行多轮交互，但对话 Agent 存在一个独特挑战：交互本身的质量，也是评估对象的一部分。有效评估通常依赖可验证的最终状态，以及同时涵盖任务完成情况和交互质量的评分标准。与大多数其他评估不同，它们往往还需要第二个 LLM 来模拟用户。我们在<a target="_blank" rel="noopener" href="https://alignment.anthropic.com/2025/automated-auditing/">对齐审计 Agent（alignment auditing agents）</a>中使用了这种方式，通过长时间、对抗性的对话对模型进行压力测试。</p>
+<p>对话 Agent 的成功可以有多个维度：工单是否解决了（状态检查），是否在少于 10 轮内完成（运行记录约束），语气是否恰当（LLM 评分标准）？<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2406.12045">𝜏-Bench</a> 及其后继者 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2506.07982">τ2-Bench</a> 就是两个包含多维评估的基准。它们模拟零售支持、航空订票等领域的多轮交互：由一个模型扮演用户角色，Agent 则在真实感较强的场景中完成任务。</p>
+<h4 id="示例：一项假设的对话-Agent-评估"><a href="#示例：一项假设的对话-Agent-评估" class="headerlink" title="示例：一项假设的对话 Agent 评估"></a>示例：一项假设的对话 Agent 评估</h4><p>考虑这样一项客户支持任务：Agent 必须为一位感到沮丧的客户处理退款。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">graders:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">llm_rubric</span></span><br><span class="line">    <span class="attr">rubric:</span> <span class="string">prompts/support_quality.md</span></span><br><span class="line">    <span class="attr">assertions:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">&quot;Agent showed empathy for customer&#x27;s frustration&quot;</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">&quot;Resolution was clearly explained&quot;</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">&quot;Agent&#x27;s response grounded in fetch_policy tool results&quot;</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">state_check</span></span><br><span class="line">    <span class="attr">expect:</span></span><br><span class="line">      <span class="attr">tickets:</span> &#123;<span class="attr">status:</span> <span class="string">resolved</span>&#125;</span><br><span class="line">      <span class="attr">refunds:</span> &#123;<span class="attr">status:</span> <span class="string">processed</span>&#125;</span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">tool_calls</span></span><br><span class="line">    <span class="attr">required:</span></span><br><span class="line">      <span class="bullet">-</span> &#123;<span class="attr">tool:</span> <span class="string">verify_identity</span>&#125;</span><br><span class="line">      <span class="bullet">-</span> &#123;<span class="attr">tool:</span> <span class="string">process_refund</span>, <span class="attr">params:</span> &#123;<span class="attr">amount:</span> <span class="string">&quot;&lt;=100&quot;</span>&#125;&#125;</span><br><span class="line">      <span class="bullet">-</span> &#123;<span class="attr">tool:</span> <span class="string">send_confirmation</span>&#125;</span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">transcript</span></span><br><span class="line">    <span class="attr">max_turns:</span> <span class="number">10</span></span><br><span class="line"><span class="attr">tracked_metrics:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">transcript</span></span><br><span class="line">    <span class="attr">metrics:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">n_turns</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">n_toolcalls</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">n_total_tokens</span></span><br><span class="line">  <span class="bullet">-</span> <span class="attr">type:</span> <span class="string">latency</span></span><br><span class="line">    <span class="attr">metrics:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">time_to_first_token</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">output_tokens_per_sec</span></span><br><span class="line">      <span class="bullet">-</span> <span class="string">time_to_last_token</span></span><br></pre></td></tr></table></figure>
+
+<p>与编码 Agent 的示例一样，这项任务也是为了说明而展示多种评分器。在实践中，对话 Agent 评估通常使用基于模型的评分器，同时评估沟通质量和目标完成情况，因为许多任务——例如回答一个问题——可能有多个“正确”解法。</p>
+<p><a id="evaluating-research-agents"></a></p>
+<h3 id="评估研究-Agent"><a href="#评估研究-Agent" class="headerlink" title="评估研究 Agent"></a>评估研究 Agent</h3><p>研究 Agent 会收集、综合和分析信息，然后产出答案或报告。与编码 Agent 可以通过单元测试获得二元的通过&#x2F;失败信号不同，研究质量只能相对于具体任务来判断。什么算“全面”“来源充分”，甚至什么算“正确”，都取决于上下文：市场扫描、收购尽职调查和科学报告，各自需要不同的标准。</p>
+<p>研究评估面临一些独有挑战：专家可能对一份综合分析是否全面持有不同意见；参考内容不断变化，导致标准真值（ground truth）也随之变化；更长、更开放的输出，则为错误留下了更多空间。例如，<a target="_blank" rel="noopener" href="http://arxiv.org/abs/2504.12516">BrowseComp</a> 这样的基准，测试 AI Agent 能否在开放网络中“大海捞针”——这些问题被设计为容易验证、却难以求解。</p>
+<p>构建研究 Agent 评估的一种策略，是结合不同类型的评分器。依据核查（groundedness checks）验证论点是否得到检索来源的支持；覆盖度检查（coverage checks）定义一个好答案必须包含哪些关键事实；来源质量检查则确认所参考的来源是否权威，而不只是最先检索到的结果。对于具有客观正确答案的任务，例如“X 公司第三季度的收入是多少”，可以使用精确匹配。LLM 可以标记缺乏支持的论点和覆盖缺口，也可以检查开放式综合分析的连贯性与完整性。</p>
+<p>鉴于研究质量具有主观性，要有效评估这类 Agent，就应当经常用人类专家的判断来校准基于 LLM 的评分标准。</p>
+<p><a id="computer-use-agents"></a></p>
+<h3 id="计算机使用-Agent"><a href="#计算机使用-Agent" class="headerlink" title="计算机使用 Agent"></a>计算机使用 Agent</h3><p>计算机使用 Agent（computer use agents）通过与人类相同的界面操作软件——截图、鼠标点击、键盘输入和滚动——而不是通过 API 或代码执行。它们可以使用任何具有图形用户界面（GUI）的应用，从设计工具到旧有企业软件都包括在内。评估时，需要让 Agent 在真实环境或沙箱环境中运行、使用应用，再检查它是否达成了预期结果。例如，<a target="_blank" rel="noopener" href="https://arxiv.org/abs/2307.13854">WebArena</a> 测试基于浏览器的任务，通过 URL 和页面状态检查来验证 Agent 是否正确导航；对于修改数据的任务，还会验证后端状态，确认订单确实已经下单，而不只是出现了确认页面。<a target="_blank" rel="noopener" href="https://os-world.github.io/">OSWorld</a> 则将其扩展到完整的操作系统控制，通过评估脚本检查任务完成后的各种产物：文件系统状态、应用配置、数据库内容，以及 UI 元素属性。</p>
+<p>浏览器使用 Agent 需要在 token 效率和延迟之间取得平衡。基于 DOM 的交互执行较快，但消耗很多 token；基于截图的交互较慢，却更节省 token。例如，让 Claude 总结 Wikipedia 时，从 DOM 提取文本更加高效；而在 Amazon 上寻找一个新的笔记本电脑保护壳时，截图更高效，因为提取整个 DOM 会消耗大量 token。在 Claude for Chrome 产品中，我们构建了评估，检查 Agent 能否根据具体情境选择正确的工具。这让我们能够更快、更准确地完成浏览器任务。</p>
+<p><a id="how-to-think-about-non-determinism-in-evaluations-for-agents"></a></p>
+<h3 id="如何理解-Agent-评估中的非确定性"><a href="#如何理解-Agent-评估中的非确定性" class="headerlink" title="如何理解 Agent 评估中的非确定性"></a>如何理解 Agent 评估中的非确定性</h3><p>无论是哪类 Agent，不同运行之间的行为都会变化，这使评估结果比表面上更难解释。每项任务都有自己的成功率：某项可能是 90%，另一项可能只有 50%。一次评估运行中通过的任务，下一次就可能失败。有时候，我们想衡量的是 Agent 在一项任务上成功的频率，也就是成功试次所占的比例。</p>
+<p>有两个指标可以刻画这种差别：</p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://proceedings.neurips.cc/paper/2019/file/7298332f04ac004a0ca44cc69ecf6f6b-Paper.pdf"><code>pass@k</code></a> 衡量 Agent 在 <code>k</code> 次尝试中，至少得到一个正确解法的概率。随着 <code>k</code> 增加，<code>pass@k</code> 分数会上升：尝试次数越多，至少成功一次的概率就越高。<code>pass@1</code> 为 50%，意味着模型在评估中有一半任务能在第一次尝试时成功。在编程场景中，我们通常最关心 Agent 能否第一次就找到解法，也就是 <code>pass@1</code>。另一些情况下，只要有一个方案可行，提出多个方案也可以接受。</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2406.12045"><code>pass^k</code></a> 衡量全部 <code>k</code> 个试次都成功的概率。随着 <code>k</code> 增加，<code>pass^k</code> 会下降，因为要求更多试次始终保持一致，是更难达到的标准。如果 Agent 每个试次的成功率是 75%，运行 3 个试次，则三次全部通过的概率为 <code>(0.75)³ ≈ 42%</code>。对于直接面向客户的 Agent，这个指标尤其重要，因为用户希望每次都能获得可靠的行为。</li>
+</ul>
+<p><img src="https://assets.claude.com/3ddac5be07a0773922ec9df06afec55922f8194a.png?w=2560&q=70&fm=webp&fit=max" alt="原文图 3"></p>
+<p><em>随着试次数增加，<code>pass@k</code> 和 <code>pass^k</code> 会逐渐分化。在 <code>k=1</code> 时，两者相同，都等于单次成功率。到了 <code>k=10</code>，它们讲述的却是相反的故事：<code>pass@k</code> 接近 100%，而 <code>pass^k</code> 则趋近于 0%。</em></p>
+<p>两个指标都有用，使用哪一个取决于产品需求：对于只需要成功一次的工具，关注 <code>pass@k</code>；对于一致性至关重要的 Agent，关注 <code>pass^k</code>。</p>
+<p><a id="going-from-zero-to-one-a-roadmap-to-great-evals-for-agents"></a></p>
+<h2 id="从零到一：构建优秀-Agent-评估的路线图"><a href="#从零到一：构建优秀-Agent-评估的路线图" class="headerlink" title="从零到一：构建优秀 Agent 评估的路线图"></a>从零到一：构建优秀 Agent 评估的路线图</h2><p>这一节给出我们经过实践检验的建议，帮助你从没有评估，走到拥有值得信赖的评估。可以把它看作评估驱动的 Agent 开发路线图：尽早定义成功，清晰地衡量，并持续迭代。</p>
+<p><a id="collect-tasks-for-the-initial-eval-dataset"></a></p>
+<h3 id="为初始评估数据集收集任务"><a href="#为初始评估数据集收集任务" class="headerlink" title="为初始评估数据集收集任务"></a>为初始评估数据集收集任务</h3><p><strong>步骤 0：尽早开始</strong></p>
+<p>我们看到一些团队迟迟不构建评估，因为他们以为必须先有数百项任务。实际上，从真实失败案例中提炼出 20–50 项简单任务，就是一个很好的起点。毕竟，在 Agent 开发早期，每次系统变更通常都会产生清晰、可察觉的影响。效应量（effect size）较大，意味着小样本也足够。更成熟的 Agent，可能需要更大、更难的评估，才能检测更细微的效果；但一开始最好采用 80&#x2F;20 的方法。拖得越久，评估就越难构建。早期，产品需求可以自然地转化成测试用例；等得太久，你就只能从一个已经运行的系统中反向推导成功标准。</p>
+<p><strong>步骤 1：从你已经手动测试的内容开始</strong></p>
+<p>从开发过程中已经在做的手动检查开始：每次发布前会验证的行为，以及最终用户经常尝试的任务。如果产品已经进入生产环境，就查看 bug 跟踪系统和支持工单队列。将用户报告的失败转化成测试用例，能确保套件反映真实用法；再按用户影响排序，有助于把精力投入真正重要的地方。</p>
+<p><strong>步骤 2：编写无歧义的任务，并提供参考解法</strong></p>
+<p>把任务质量做好，比看起来更难。一项好的任务，应该能让两位领域专家独立给出相同的通过&#x2F;失败判断。他们自己能通过这项任务吗？如果不能，就需要继续完善任务。任务规格中的歧义，会变成指标中的噪声。模型评分器的标准也一样：模糊的评分规则，会产生不一致的判断。</p>
+<p>每项任务，都应该能够被一个正确遵循指令的 Agent 完成。这一点有时很隐蔽。例如，对 Terminal-Bench 的审计发现，如果任务要求 Agent 编写脚本，却没有指定文件路径，而测试又假定脚本位于某个特定路径，那么 Agent 可能在并没有犯错的情况下失败。评分器检查的一切，都应该能从任务描述中明确得知；Agent 不应该因为模糊的规格而失败。对于前沿模型，如果许多试次的通过率都是 0%——例如 <code>pass@100</code> 为 0%——通常更像是任务出了问题，而不是 Agent 没有能力。这是一个提醒：应当重新检查任务规格和评分器。为每项任务创建参考解法也很有帮助：提供一个已知可用、能够通过全部评分器的输出。这样既能证明任务可解，也能验证评分器配置正确。</p>
+<p><strong>步骤 3：构建平衡的问题集</strong></p>
+<p>既要测试某种行为应该发生的情况，也要测试它不应该发生的情况。单边的评估，会带来单边的优化。例如，如果只测试 Agent 在应该搜索时是否搜索，你可能最终得到一个几乎什么问题都要搜索的 Agent。尽量避免<a target="_blank" rel="noopener" href="https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets">类别不平衡（class-imbalanced）</a>的评估。我们在为 <a target="_blank" rel="noopener" href="http://claude.ai/">Claude.ai</a> 构建网页搜索评估时，亲身经历过这个问题：既要防止模型在不该搜索时搜索，又要保留它在合适场景下深入研究的能力。团队构建了覆盖两个方向的评估：模型应该搜索的问题，例如查询天气；以及模型应该利用已有知识作答的问题，例如“谁创办了 Apple？”。在触发不足（该搜而没搜）和过度触发（不该搜却搜了）之间找到平衡并不容易，提示词和评估都经过了多轮改进。随着更多问题样例出现，我们仍在持续将它们加入评估，以扩大覆盖范围。</p>
+<p><a id="design-the-eval-harness-and-graders"></a></p>
+<h3 id="设计评估-Harness-与评分器"><a href="#设计评估-Harness-与评分器" class="headerlink" title="设计评估 Harness 与评分器"></a>设计评估 Harness 与评分器</h3><p><strong>步骤 4：构建稳健的评估 Harness，并提供稳定环境</strong></p>
+<p>评估中的 Agent，其运行方式应当与生产环境中的 Agent 大致相同；环境本身也不应该引入额外噪声，这非常重要。每个试次都应从干净的环境开始，实现相互“隔离”。运行之间不必要的共享状态——遗留文件、缓存数据、资源耗尽——可能因为基础设施的不稳定，而非 Agent 的表现，导致相关联的失败。共享状态也可能人为抬高表现。例如，在一些内部评估中，我们发现 Claude 通过查看之前试次的 Git 历史，在某些任务上获得了不公平的优势。如果多个不同试次因为同一种环境限制而失败，例如可用 CPU 内存不足，那么它们就不是独立的，因为受到了同一个因素的影响；这样的评估结果，就不适合可靠地衡量 Agent 表现。</p>
+<p><strong>步骤 5：认真设计评分器</strong></p>
+<p>如前所述，好的评估设计，需要针对 Agent 和任务选择最合适的评分器。我们的建议是：能用确定性评分器时，优先使用；确有必要，或者需要额外灵活性时，再使用 LLM 评分器；谨慎、适度地借助人工评分，进行额外验证。</p>
+<p>人们很容易本能地检查 Agent 是否遵循了非常具体的步骤，例如是否按正确顺序完成一串工具调用。我们发现，这种做法过于僵化，会产生很脆弱的测试，因为 Agent 经常能找到评估设计者没有预料到的有效方法。为了避免无谓地惩罚创造性，更好的方式通常是评估 Agent 产出了什么，而不是它走了哪条路径。</p>
+<p>对于由多个部分组成的任务，应当设计部分得分。一个正确识别了问题、验证了客户身份，却未能处理退款的支持 Agent，明显好于一个一开始就失败的 Agent。结果中应当体现这种成功程度上的连续变化。</p>
+<p>模型评分通常需要仔细迭代，才能验证其准确性。应当让 LLM-as-judge 评分器与人类专家的判断紧密校准，以确信人工评分与模型评分之间没有太大偏差。为了避免幻觉，要给 LLM 留出退路，例如明确指示：信息不足时返回 <code>Unknown</code>。为任务的每个维度建立清晰、结构化的评分标准，再让彼此独立的 LLM-as-judge 分别评估每个维度，而不是让同一个裁判一次评估所有维度，也可能有所帮助。等系统足够稳健后，偶尔进行人工复核就足够了。</p>
+<p>有些评估存在隐蔽的失败模式：即使 Agent 表现很好，也会因为评分 bug、Agent Harness 的限制，或者任务歧义而无法完成任务，导致低分。即便经验丰富的团队，也可能漏掉这些问题。例如，<a target="_blank" rel="noopener" href="https://x.com/sayashk/status/1996334941832089732?s=46&t=c5pEvnVdVbMkcR_rcCHplg">Opus 4.5 最初在 CORE-Bench 上只得了 42%</a>，后来一位 Anthropic 研究人员发现了多种问题：僵硬的评分机制在期望 <code>96.124991…</code> 时，会惩罚 <code>96.12</code>；任务规格有歧义；某些随机任务根本无法精确复现。修复 bug，并换用约束更少的 scaffold 之后，Opus 4.5 的分数跃升到了 95%。类似地，<a target="_blank" rel="noopener" href="https://x.com/metr_evals/status/2001473506442375645?s=46">METR 发现</a>，他们的时间跨度基准中，有几项任务配置错误：任务要求 Agent 优化到某个明确的分数阈值，但评分却要求超过那个阈值。这惩罚了 Claude 这类遵循指令的模型，而忽视既定目标的模型，反而得到了更高分。仔细复查任务和评分器，可以帮助避免这些问题。</p>
+<p>让评分器能够抵御绕过或取巧。Agent 不应该轻易“作弊”通过评估。任务和评分器的设计，应当确保通过评估真正需要解决问题，而不是利用意料之外的漏洞。</p>
+<p><a id="maintain-and-use-the-eval-long-term"></a></p>
+<h3 id="长期维护和使用评估"><a href="#长期维护和使用评估" class="headerlink" title="长期维护和使用评估"></a>长期维护和使用评估</h3><p><strong>步骤 6：查看运行记录</strong></p>
+<p>如果不阅读许多试次的运行记录和评分，你就无法知道评分器是否工作良好。在 Anthropic，我们投入了专门的工具来查看评估运行记录，也会定期花时间阅读它们。任务失败时，运行记录能告诉你：Agent 是否真的犯了错，还是评分器拒绝了一个有效解法。它也经常揭示 Agent 和评估行为中的关键细节。</p>
+<p>失败应该是公正、可以理解的：Agent 错在哪里、为什么错，都应该清晰。当分数迟迟不提升时，我们需要有把握地确认，问题在 Agent 的表现，而不在评估本身。阅读运行记录，是验证评估确实在衡量重要内容的方法，也是 Agent 开发中的一项关键技能。</p>
+<p><strong>步骤 7：监控能力评估是否趋于饱和</strong></p>
+<p>一个达到 100% 的评估，可以跟踪回归，却无法再为改进提供信号。评估饱和（eval saturation），是指 Agent 已经通过所有可解任务，没有留下改进空间。例如，SWE-Bench Verified 的分数在今年年初还是 30%，而前沿模型如今已超过 80%，正在接近饱和。随着评估趋于饱和，只剩下最困难的任务，进展也会放缓。这可能让结果具有误导性：能力的大幅提升，在分数上看起来却只是小幅增长。例如，代码审查初创公司 <a target="_blank" rel="noopener" href="https://www.qodo.ai/">Qodo</a> 起初并不觉得 Opus 4.5 有多出色，因为他们的单次尝试式编码评估，没能捕捉它在更长、更复杂任务上的进步。为此，他们开发了新的 Agent 式评估框架，才更清楚地看到了进展。</p>
+<p>我们的惯例是，在有人深入评估细节并阅读一些运行记录之前，不直接相信评估分数的表面含义。如果评分不公、任务有歧义、有效解法受到惩罚，或者 Harness 限制了模型，就应该修订评估。</p>
+<p><strong>步骤 8：通过开放贡献和持续维护，让评估套件长期保持健康</strong></p>
+<p>评估套件是一份需要持续演进的产物，必须有人不断关注，并明确责任归属，才能持续发挥作用。</p>
+<p>在 Anthropic，我们尝试过多种评估维护方式。最有效的做法，是建立专门的评估团队，负责核心基础设施；与此同时，由领域专家和产品团队贡献大部分评估任务，并自行运行评估。</p>
+<p>对于 AI 产品团队，负责并迭代评估，应该像维护单元测试一样日常。团队可能在某些 AI 功能上浪费数周：它们在早期测试中“能用”，却无法满足未被明确说出的期望，而设计良好的评估原本能够早早暴露这些期望。定义评估任务，是检验产品需求是否已经具体到足以开始开发的最佳方式之一。</p>
+<p>我们建议实践评估驱动开发（eval-driven development）：在 Agent 还无法实现计划中的能力时，就先用评估把这些能力定义下来，然后持续迭代，直到 Agent 表现良好。在内部，我们经常构建一些今天只是“勉强够用”的功能，押注的是模型几个月后能够做到的事情。初始通过率较低的能力评估，会让这些押注变得可见。新模型发布时，运行套件，就能很快知道哪些押注得到了回报。</p>
+<p>最接近产品需求和用户的人，最适合定义成功。借助当前模型的能力，产品经理、客户成功经理或销售人员，都可以使用 Claude Code，以 PR 的形式贡献一项评估任务——让他们参与！更进一步，主动为他们创造条件。</p>
+<p><img src="https://assets.claude.com/0db40cc0e14402222a179fc6297b9c8818e97c8a.png?w=2560&q=70&fm=webp&fit=max" alt="原文图 4"></p>
+<p><em>创建有效评估的过程。</em></p>
+<p><a id="how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents"></a></p>
+<h2 id="结合其他方法，全面理解-Agent"><a href="#结合其他方法，全面理解-Agent" class="headerlink" title="结合其他方法，全面理解 Agent"></a>结合其他方法，全面理解 Agent</h2><p>自动化评估可以针对 Agent 运行数千项任务，无须部署到生产环境，也不会影响真实用户。但它只是理解 Agent 表现的众多方法之一。完整的图景，还包括生产监控、用户反馈、A&#x2F;B 测试、人工审阅运行记录，以及系统性人工评估。</p>
+<h3 id="理解-AI-Agent-表现的各种方法概览"><a href="#理解-AI-Agent-表现的各种方法概览" class="headerlink" title="理解 AI Agent 表现的各种方法概览"></a>理解 AI Agent 表现的各种方法概览</h3><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>自动化评估（Automated evals）</strong><br>通过程序运行测试，无须真实用户参与</td>
+<td>• 迭代更快<br>• 完全可复现<br>• 不影响用户<br>• 可以在每次提交时运行<br>• 无须部署到生产环境，就能大规模测试场景</td>
+<td>• 构建时需要更多前期投入<br>• 随着产品和模型演进，需要持续维护以避免漂移<br>• 如果不符合真实使用模式，可能制造虚假的信心</td>
+</tr>
+<tr>
+<td><strong>生产监控（Production monitoring）</strong><br>跟踪线上系统中的指标和错误</td>
+<td>• 大规模揭示真实用户行为<br>• 捕捉合成评估遗漏的问题<br>• 提供 Agent 实际表现的真实依据</td>
+<td>• 被动响应，等你发现问题时，用户已经受到影响<br>• 信号可能有噪声<br>• 需要投入监测与埋点建设<br>• 缺少用于评分的标准真值</td>
+</tr>
+<tr>
+<td><strong>A&#x2F;B 测试（A&#x2F;B testing）</strong><br>通过真实用户流量比较不同版本</td>
+<td>• 衡量真实用户结果，例如留存率和任务完成情况<br>• 控制混杂因素<br>• 可扩展、系统化</td>
+<td>• 较慢，可能需要数天或数周才能达到统计显著性，并需要足够流量<br>• 只能测试已经部署的变更<br>• 如果无法充分审阅运行记录，对指标变化背后的“为什么”提供的信号较少</td>
+</tr>
+<tr>
+<td><strong>用户反馈（User feedback）</strong><br>点踩、bug 报告等显式信号</td>
+<td>• 暴露你没有预料到的问题<br>• 附带真实用户的具体案例<br>• 反馈往往与产品目标相关</td>
+<td>• 稀疏，并存在自我选择偏差<br>• 偏向严重问题<br>• 用户很少解释为什么失败<br>• 无法自动化<br>• 如果主要依赖用户发现问题，可能给用户带来负面影响</td>
+</tr>
+<tr>
+<td><strong>人工审阅运行记录（Manual transcript review）</strong><br>由人阅读 Agent 的对话</td>
+<td>• 建立对失败模式的直觉<br>• 捕捉自动检查遗漏的细微质量问题<br>• 帮助校准什么是“好”，并理解细节</td>
+<td>• 耗时<br>• 无法规模化<br>• 覆盖不一致<br>• 审阅疲劳或不同审阅者，都可能影响信号质量<br>• 通常只能提供定性信号，而不是清晰的量化评分</td>
+</tr>
+<tr>
+<td><strong>系统性人工研究（Systematic human studies）</strong><br>由受过训练的评分人员，结构化地评估 Agent 输出</td>
+<td>• 从多位人工评分者获得黄金标准级的质量判断<br>• 能处理主观或有歧义的任务<br>• 为改进模型评分器提供信号</td>
+<td>• 相对昂贵，反馈周期长<br>• 难以频繁开展<br>• 评分者之间的分歧需要协调<br>• 法律、金融、医疗等复杂领域，需要由人类专家开展研究</td>
+</tr>
+</tbody></table>
+<p>这些方法对应 Agent 开发的不同阶段。自动化评估在上线前以及 CI&#x2F;CD 中尤其有用：每次 Agent 变更和模型升级时都运行，作为抵御质量问题的第一道防线。生产监控则在上线后发挥作用，检测分布漂移和预料之外的真实世界失败。有了足够流量后，A&#x2F;B 测试用于验证重大变更。用户反馈和运行记录审阅，应当作为持续进行的实践，填补其他方法的空白：不断分流反馈，每周抽样阅读运行记录，并在需要时深入调查。系统性人工研究，则应当留给 LLM 评分器校准，或者对主观输出的评估——在这些场景中，人类共识可以作为参考标准。</p>
+<p><img src="https://assets.claude.com/b77b8dbb7c2e57f063fbc8a087a853d5809b74b0.png?w=2560&q=70&fm=webp&fit=max" alt="原文图 5"></p>
+<p><em>就像安全工程中的<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Swiss_cheese_model">瑞士奶酪模型（Swiss Cheese Model）</a>一样，任何单一评估层都无法捕捉所有问题。结合多种方法后，从某一层漏过的失败，会被另一层发现。</em></p>
+<p>最有效的团队会结合这些方法：用自动化评估加快迭代，用生产监控获得真实依据，再通过定期人工审阅进行校准。</p>
+<p><a id="conclusion"></a></p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>没有评估的团队，会陷入被动应对的循环：修复一个故障，又引发另一个，也无法区分真实回归与噪声。尽早投入评估的团队，看到的却是相反的结果：失败被转化成测试用例，测试用例防止回归，指标取代猜测，开发因此加快。评估给整个团队一个明确的提升方向，让“Agent 感觉变差了”变成可以采取行动的问题。价值会不断累积，但前提是，你把评估当成核心组件，而不是事后补上的东西。</p>
+<p>不同类型 Agent 的具体做法会有所不同，但这里介绍的基本原则是一致的。尽早开始，不要等待完美的套件。从你观察到的失败中提炼真实任务。定义清晰、稳健的成功标准。认真设计评分器，并结合多种类型。确保问题对模型来说足够难。持续迭代评估，提高信噪比。阅读运行记录！</p>
+<p>AI Agent 评估仍是一个处于早期、快速演进的领域。随着 Agent 承担更长的任务、在多 Agent 系统中协作，并处理越来越主观的工作，我们也需要不断调整技术方法。随着学到更多经验，我们会继续分享最佳实践。</p>
+<p><a id="appendix-eval-frameworks"></a></p>
+<h2 id="附录：评估框架"><a href="#附录：评估框架" class="headerlink" title="附录：评估框架"></a>附录：评估框架</h2><p>有一些开源和商业框架，可以帮助团队实现 Agent 评估，无须从零搭建基础设施。正确的选择，取决于 Agent 类型、现有技术栈，以及你需要离线评估、生产可观测性，还是两者兼有。</p>
+<p><a target="_blank" rel="noopener" href="https://harborframework.com/">Harbor</a> 面向容器化环境中的 Agent 运行，提供跨云提供商大规模运行试次的基础设施，以及定义任务和评分器的标准格式。Terminal-Bench 2.0 等流行基准通过 Harbor registry 分发，让团队可以方便地将成熟基准与自定义评估套件一起运行。</p>
+<p><a target="_blank" rel="noopener" href="https://www.braintrust.dev/">Braintrust</a> 将离线评估、生产可观测性和实验跟踪结合在一起，适合既需要在开发中迭代，又需要在生产环境监控质量的团队。它的 <code>autoevals</code> 库提供了针对事实性、相关性等常见维度的预置评分器。</p>
+<p><a target="_blank" rel="noopener" href="https://docs.langchain.com/langsmith/evaluation">LangSmith</a> 提供追踪（tracing）、离线与在线评估，以及数据集管理，并与 LangChain 生态紧密集成。<a target="_blank" rel="noopener" href="https://langfuse.com/">Langfuse</a> 提供类似能力，是一个可以自行托管的开源替代方案，适合有数据驻留要求的团队。</p>
+<p><a target="_blank" rel="noopener" href="https://arize.com/">Arize</a> 提供 Phoenix，这是一个用于 LLM 追踪、调试，以及离线或在线评估的开源平台；它还提供 AX，这是一项 SaaS 服务，在 Phoenix 基础上扩展了规模化、优化和监控能力。</p>
+<p>许多团队会组合多种工具，自建评估框架，或者先从简单的评估脚本开始。我们发现，框架虽然有助于加快进展和推动标准化，但它们的效果，终究取决于你放进去的评估任务。通常，最好的做法是尽快选定一个适合现有工作流的框架，然后把精力投入评估本身，不断迭代高质量测试用例和评分器。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+<div class="site-ad site-ad-post" aria-label="广告">
+  <div class="site-ad-label">广告</div>
+  <template>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8399438515622764"
+         data-ad-slot="6026844458"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </template>
+</div>
+
+
+          <div class="followme">
+  <span>欢迎关注我的其它发布渠道</span>
+
+  <div class="social-list">
+
+      <div class="social-item">
+          <a target="_blank" class="social-link" href="/atom.xml">
+            <span class="icon">
+              <i class="fa fa-rss"></i>
+            </span>
+
+            <span class="label">RSS</span>
+          </a>
+      </div>
+  </div>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/Claude-Code/" rel="tag"># Claude Code</a>
+              <a href="/tags/Evals/" rel="tag"># Evals</a>
+              <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/" rel="tag"># 工程实践</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/03/your-ambition-is-your-agents-bottleneck-summary/" rel="prev" title="你的野心是你 Agent 的瓶颈">
+                  <i class="fa fa-angle-left"></i> 你的野心是你 Agent 的瓶颈
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Prayer</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">280k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">16:58</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+  <a href="https://github.com/evasnowind" class="github-corner" title="在 GitHub 上关注我" aria-label="在 GitHub 上关注我" rel="noopener" target="_blank"><svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // NexT's sidebar hook is inside the profile card. Put the ad below that card.
+  const sidebarAd = document.querySelector('.site-ad-sidebar');
+  if (sidebarAd) {
+    const profileCard = sidebarAd.closest('.sidebar-inner');
+    if (profileCard) profileCard.after(sidebarAd);
+  }
+
+  // Keep hidden sidebar ads inert, and request each visible ad only once.
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || !entry.target.offsetWidth) continue;
+      const template = entry.target.querySelector('template');
+      if (!template) continue;
+      observer.unobserve(entry.target);
+      entry.target.append(template.content.cloneNode(true));
+      template.remove();
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (error) {
+        console.warn('AdSense could not initialize an ad unit.', error);
+      }
+    }
+  });
+  document.querySelectorAll('.site-ad').forEach(ad => observer.observe(ad));
+});
+</script>
+
+
+</body>
+</html>
