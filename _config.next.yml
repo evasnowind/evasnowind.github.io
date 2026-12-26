@@ -6,12 +6,14 @@ darkmode: false
 
 menu:
   Home: / || fa fa-home
+  博客: /blog/ || fa fa-book
   Start Here: /start-here/ || fa fa-compass
   Categories: /categories/ || fa fa-th
   Tags: /tags/ || fa fa-tags
   Archives: /archives/ || fa fa-archive
   Timelines: /timelines/ || fa fa-calendar
   雪中世界: /snowy-realm/ || fa fa-map
+  首页作品集: /homepage-preview-collection/ || fa fa-images
 
 menu_settings:
   icons: true

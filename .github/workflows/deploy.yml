@@ -5,7 +5,7 @@ on:
     branches:
       - master
   repository_dispatch:
-    types: [atlas-updated]
+    types: [atlas-updated, blog-projects-updated]
   workflow_dispatch:
 
 # One publisher for all triggers; newer builds replace obsolete pending builds.
@@ -25,7 +25,7 @@ jobs:
       - name: Checkout blog
         uses: actions/checkout@v4
 
-      - name: Check atlas access token
+      - name: Check private project access token
         env:
           ATLAS_TOKEN: ${{ secrets.ATLAS_REPO_READ_TOKEN }}
         run: |
@@ -34,13 +34,16 @@ jobs:
             exit 1
           fi
 
-      - name: Checkout private atlas repository
+      - name: Checkout private blog projects
         uses: actions/checkout@v4
         with:
           repository: evasnowind/idea-incubator
           ref: master
           token: ${{ secrets.ATLAS_REPO_READ_TOKEN }}
           path: .atlas-input
+          sparse-checkout: |
+            atlas-of-the-snowy-realm
+            homepage-preview-collection
           persist-credentials: false
 
       - name: Setup Node.js
@@ -60,6 +63,9 @@ jobs:
 
       - name: Build
         run: npx hexo generate
+
+      - name: Add interactive homepage gallery
+        run: node tools/sync-homepages.mjs .atlas-input/homepage-preview-collection
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

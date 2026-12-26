@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ config.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ config.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ full_url_for('/') }}">
+  <link rel="icon" href="{{ url_for('/favicon.ico') }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title | escape }}" href="{{ url_for('/atom.xml') }}">
+  <link rel="stylesheet" href="{{ url_for('/css/home-portal.css') }}">
+</head>
+<body>
+  <main>
+    <section class="panorama" aria-labelledby="site-title">
+      <img class="island" src="{{ url_for('/images/skycastle.webp') }}" fetchpriority="high" alt="晨光下，红顶城堡悬浮在云海上，一条细细的瀑布从岛上垂落。">
+      <header>
+        <span class="crest">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10 22 3l-5.5 18-6-7-4 4V12L22 3 10.5 14 2 10Z"/></svg>
+          {{ config.author | escape }}
+        </span>
+        <nav aria-label="更多内容">
+          <a href="{{ url_for('/homepage-preview-collection/') }}" title="首页在线式预览">首页作品集</a>
+          <a href="{{ url_for('/archives/') }}">文章归档</a>
+          <a href="https://github.com/evasnowind" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="{{ url_for('/atom.xml') }}">RSS</a>
+        </nav>
+      </header>
+      <div class="arrival">
+        <h1 id="site-title"><span>{{ config.author | escape }} 的</span>数字城堡</h1>
+        <p>我在这里写技术笔记，<br>也把读过的江湖画成了地图。</p>
+        <div class="doors">
+          <a href="{{ url_for('/blog/') }}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>阅读博客
+          </a>
+          <a href="{{ url_for('/snowy-realm/') }}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 19 8.5 5l4 7 3-5 7.5 12H1Zm4-7 3.5 1 2-3m2 2 4 7"/></svg>雪中世界
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="cloudletters" aria-labelledby="latest">
+      <h2 id="latest">最近的手记</h2>
+      <div>
+        {% for post in site.posts.sort('-date').limit(3).toArray() %}
+          <a href="{{ url_for(post.path) }}">
+            <time datetime="{{ date(post.date, 'YYYY-MM-DD') }}">{{ date(post.date, 'YYYY.MM.DD') }}</time>
+            <strong>{{ post.title | escape }}</strong>
+            {% if post.categories.length %}<span>{{ post.categories.first().name | escape }}</span>{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>
