@@ -1,0 +1,48 @@
+body{color:#effadf;background:#063f3a;--lime:#c6ff84;--muted:#b6d7c8;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
+.almanac{width:min(85%,1510px);min-height:100svh;margin:auto;display:flex;flex-direction:column;justify-content:space-between}
+header,h1,footer,.toolbar,.toolbar>div,.legend,.legend span,.monthname p,.stories>div:not([hidden]){display:flex;align-items:center}
+header,footer,.toolbar,.legend{justify-content:space-between}
+header{padding:clamp(30px,5.5vh,80px) 0}
+h1{font-size:27px;font-weight:600;letter-spacing:-.04em;gap:12px}h1 svg{color:var(--lime);height:30px;width:30px}
+nav{gap:clamp(24px,3vw,62px);font-size:16px}
+nav a:hover,footer a:hover,.stories a:hover{color:var(--lime)}
+main{margin:14px 0 4vh}
+.toolbar{border-block:1px solid #a2caba6b;padding:16px 0;margin-bottom:clamp(24px,4.5vh,80px)}
+.toolbar b{letter-spacing:.12em;font-size:clamp(20px,1.7vw,32px);font-weight:500}
+button{cursor:pointer;color:inherit;background:none;border:none;font:inherit;transition:background .2s,color .2s}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.toolbar>div{gap:10px;flex-direction:row-reverse}
+.toolbar button{padding:.53em 1.22em;border-radius:50px;font-size:16px;border:1px solid transparent}
+.toolbar button:hover{border-color:#89aa9f}
+.toolbar button[aria-pressed=true]{color:#073f38;background:var(--lime)}
+section:not([hidden]){display:grid;grid-template-columns:36% 58%;gap:6%;min-height:clamp(375px,33vw,580px)}
+.monthname{display:flex;flex-direction:column;align-items:flex-start}
+h2{font:300 clamp(128px,15.5vw,286px)/.92 "Helvetica Neue",Arial,sans-serif;margin-left:-.1em;letter-spacing:-.1em;color:var(--lime)}
+h2 small{font:400 clamp(17px,2vw,36px) "PingFang SC",sans-serif;margin-left:.75em;letter-spacing:0}
+.monthname p{font-size:clamp(16px,1.5vw,26px);letter-spacing:.16em;gap:20px;margin:1.25em 0 1.8em}
+.monthname p span{color:var(--muted);letter-spacing:.02em;font-weight:350}
+.stories{margin-top:auto;width:100%;min-height:130px;padding:8px 0}
+.stories>div:not([hidden]){gap:9px;flex-direction:column;align-items:flex-start}
+.stories time{font-size:15px;color:var(--muted)}
+.stories a{line-height:1.52;font-size:clamp(18px,1.55vw,26px);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#b2dfbf70;text-underline-offset:6px}
+.calendar{container-type:inline-size;display:flex;flex-direction:column}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;justify-items:center;row-gap:1.12cqw;align-items:center}
+.dates>*{display:grid;place-items:center;font-size:clamp(20px,4.1cqw,43px);font-weight:350;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;width:8.9cqw;aspect-ratio:1;padding:0;position:relative;border-radius:50%}
+.dates span{color:#dcefe2}
+.dates span:nth-child(-n+7){font-weight:500;font-size:clamp(15px,2.25cqw,21px);color:var(--muted);height:5cqw;margin-bottom:1.25cqw}
+.dates button{border:1px solid var(--lime);color:var(--lime);font-weight:500}
+.dates button:hover,.dates button[aria-pressed=true]{background:var(--lime);color:#053b36}
+.legend{padding:3cqw 2.65cqw 0;margin-top:auto;color:var(--muted);font-size:14px}
+.legend b{font-weight:400}.legend span{gap:9px}.legend span:before{content:"";border:1px solid var(--lime);width:12px;height:12px;border-radius:50%}
+footer{border-top:1px solid #a2caba6b;font-size:14px;color:var(--muted);padding:clamp(25px,4vh,66px) 0}
+@media(max-width:1050px){.almanac{width:90%}section:not([hidden]){min-height:350px;grid-template-columns:35% 61%;gap:4%}.legend{margin-top:15px}.dates{row-gap:1.6cqw}}
+@media(max-width:760px){
+ header{padding:25px 0}h1{font-size:22px;gap:6px}h1 svg{width:22px;height:22px}nav{font-size:14px;gap:16px}
+ main{margin:8px 0 auto}.toolbar{padding:12px 0;margin-bottom:22px}.toolbar button{font-size:14px;padding:7px 13px}
+ section:not([hidden]){display:flex;flex-direction:column;gap:0}
+ .monthname{display:contents}.monthname h2{font-size:86px}.monthname p{font-size:14px;margin:10px 0 21px}
+ .dates{row-gap:1.7cqw}.dates>*{width:10.7cqw}.dates span:nth-child(-n+7){font-size:14px}
+ .legend{font-size:13px;padding:12px 1.5cqw 0;margin-top:10px}.stories{order:1;margin:21px 0 0;min-height:120px}
+ footer{padding:18px 0}.stories a{font-size:17px}
+}
+@media(max-width:380px){nav a:last-child{display:none}}

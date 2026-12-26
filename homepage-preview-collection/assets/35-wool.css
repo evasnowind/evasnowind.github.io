@@ -1,0 +1,29 @@
+body{color:#53392d;background:#fff8e4;font-family:ui-rounded,"Hiragino Maru Gothic ProN","PingFang SC","Microsoft YaHei",sans-serif}
+.village{position:relative;isolation:isolate;width:100%;height:clamp(56.25vw,100svh,62.5vw)}
+.village img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+header{text-align:center;padding-top:clamp(40px,5.2vw,125px);color:#263352}
+h1{width:fit-content;margin-inline:auto;font-size:clamp(44px,5.55vw,144px);font-weight:800;line-height:1.15;letter-spacing:.02em;text-shadow:0 .04em 0 #ffffff60;transform:rotate(-2deg);-webkit-text-stroke:.025em}
+header p{margin-top:1.5vw;font-size:clamp(17px,1.4vw,32px);font-weight:550;letter-spacing:.12em}
+.patch{position:absolute;display:flex;justify-content:center;align-items:center;gap:.55em;bottom:11.5%;padding:.83em 1.62em;letter-spacing:.08em;font-size:clamp(16px,1.42vw,32px);font-weight:700;background:#fff4ce;color:#703812;border-radius:1.4em;box-shadow:0 .2em .05em #d7ac71,0 .38em .55em #3f361572;transform:translateX(-50%) rotate(-3deg);transition:.2s}
+.patch:before{content:"";position:absolute;inset:.25em;border-radius:1.1em;border:1.6px dashed currentColor;opacity:.7}
+.patch:after{content:"";position:absolute;bottom:44%;width:23vw;height:18vw}
+.patch svg{width:1.35em;height:1.35em;stroke-width:2}
+.house{left:24%;bottom:12.5%}.house:after{left:-9vw}.pass{left:83%;bottom:15%;color:#213655;transform:translateX(-50%) rotate(3deg)}
+.patch:hover,.patch:focus-visible{transform:translateX(-50%) translateY(-5px);background:#fff9e8}
+.mail,footer{width:min(82%,1080px);margin:auto}
+.mail{padding:5vw 0 4vw;text-align:center}
+h2{font-weight:650;font-size:clamp(24px,2.25vw,38px);letter-spacing:.12em;margin-bottom:30px}
+.mail a{display:flex;align-items:center;gap:30px;font-size:18px;padding:20px 0;border-bottom:2px dashed #c997664f;text-align:left}
+.mail a:hover b{color:#b7431f;text-decoration:underline;text-underline-offset:4px}
+time{font:600 15px ui-rounded,system-ui;color:#955423;white-space:nowrap}
+footer{display:flex;justify-content:space-between;padding-bottom:40px;align-items:center}
+footer strong{font-size:24px}
+@media(max-width:900px){.house{left:21%}.pass{left:80%}.patch{padding:.85em 1.27em}}
+@media(max-width:730px){
+ .village{height:auto;padding:42px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0;background:linear-gradient(#b3c4f4,#adbff0 74%,#fff8e4 75%)}
+ .village img{position:relative;grid-column:1/-1;height:auto;order:1;mask-image:linear-gradient(transparent,#000 20%)}
+ header{grid-column:1/-1;padding:0;position:relative;margin-bottom:-4vw}h1{font-size:clamp(38px,9vw,60px)}header p{font-size:16px;margin-top:14px}
+ .village .patch{position:relative;order:2;inset:auto;transform:none;width:max-content;margin:-4vw auto 0;font-size:16px;white-space:nowrap}
+ .patch:after{width:33vw;height:32vw;left:auto}.mail{padding:50px 0 38px}.mail,footer{width:87%}.mail a{font-size:16px;gap:20px}time{font-size:13px}h2{margin-bottom:14px}
+}
+@media(max-width:360px){.village .patch{padding:14px 16px;gap:6px}}

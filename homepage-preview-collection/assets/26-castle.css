@@ -1,0 +1,38 @@
+body{color:#153f40;background:#fff7ec;font-family:Georgia,"Songti SC","Noto Serif CJK SC","SimSun",serif}
+.panorama{position:relative;isolation:isolate;min-height:535px;height:clamp(56.25vw,100svh,62.5vw);overflow:hidden;background:#cdece7}
+.island{position:absolute;z-index:-1;inset:0;object-fit:cover;width:100%;height:100%;object-position:79% center}
+header,.crest,.doors,.doors a{display:flex;align-items:center}
+header{position:absolute;top:4.1vw;left:7.7%;width:35%;justify-content:space-between}
+.crest{gap:9px;font:italic bold 27px Georgia,serif;letter-spacing:-1.1px}
+.crest svg{width:32px;height:32px;transform:rotate(-8deg)}
+nav{gap:clamp(15px,2vw,39px);font:500 14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.arrival{position:absolute;top:46%;left:10%;transform:translateY(-44%)}
+h1{font-size:clamp(60px,5.89vw,144px);line-height:1.22;letter-spacing:.072em;font-weight:700}
+h1 span{display:block;font-size:.59em;margin-bottom:.16em;letter-spacing:.012em}
+.arrival p{font-size:clamp(17px,1.33vw,32px);line-height:1.86;letter-spacing:.07em;margin:1.6vw 0 2.6vw}
+.doors{gap:15px;font:500 clamp(15px,1.06vw,23px) -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+.doors a{letter-spacing:.05em;border-radius:100px;padding:.88em 1.58em;border:1px solid #21505088;gap:.63em;background:#f8fff83d;transition:.25s}
+.doors a:first-child{background:#1e4e4e;color:#fffbea;border-color:#1e4e4e}
+.doors a:hover{background:#973f2d;color:#fff8ec;border-color:#973f2d;transform:translateY(-2px)}
+.doors a:focus-visible{outline-color:#993615}
+.doors svg{width:1.33em;height:1.33em}
+.cloudletters{margin:auto;max-width:1300px;width:80%;padding:5vw 0 7vw;display:grid;grid-template-columns:32% 1fr;align-items:baseline}
+.cloudletters h2{font-size:clamp(22px,2.1vw,38px);font-weight:bold;letter-spacing:.1em}
+.cloudletters a{display:grid;grid-template-columns:8em 1fr auto;align-items:baseline;padding:20px 0;border-bottom:1px solid #27441833;gap:10px}
+.cloudletters a:hover{color:#983b29}
+.cloudletters time,.cloudletters span{font:14px Georgia,"PingFang SC",serif;color:#536659}
+.cloudletters strong{font-size:19px}
+@media(max-width:1000px){
+  header{width:40%;left:5%}.arrival{left:6%}.doors{gap:10px}.doors a{padding:13px 17px}
+  .cloudletters{width:88%}.cloudletters a{grid-template-columns:6em 1fr}.cloudletters a span{display:none}
+}
+@media(max-width:800px){
+  .panorama{height:auto;min-height:0;display:flex;flex-direction:column;background:linear-gradient(140deg,#dff3e9,#b8e5e4)}
+  header{position:relative;width:auto;inset:auto;padding:24px 6%}.crest{font-size:22px}.crest svg{width:24px}
+  .arrival{position:relative;inset:auto;transform:none;text-align:center;padding:6vw 0 0;z-index:1}
+  .arrival p{margin:16px 0 21px;font-size:16px}.doors{justify-content:center}
+  h1{font-size:clamp(45px,9vw,66px)}h1 span{font-size:.68em}
+  .island{width:100%;height:80vw;position:relative;order:1;object-position:right;margin-top:-4vw;mask-image:linear-gradient(transparent,#000 12%)}
+  .cloudletters{display:block;padding:40px 0}.cloudletters a strong{font-size:16px}.cloudletters a{grid-template-columns:1fr;gap:5px}
+}
+@media(max-width:390px){nav{gap:12px;font-size:13px}.doors a{padding:12px 14px}.crest{gap:4px}.crest svg{width:21px}}

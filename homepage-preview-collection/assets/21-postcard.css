@@ -1,0 +1,34 @@
+body{color:#173f54;background:#e6efed;--muted:#4a6876;--red:#b33927;--line:#1e4e612e}
+.post-office{width:min(89%,1130px);margin:auto}
+.post-logo{display:flex;align-items:center;gap:10px;font:italic bold 27px/1 Georgia,serif;letter-spacing:-1.3px}
+.post-logo svg{width:32px;height:32px;color:var(--red);transform:rotate(5deg);stroke-width:1.5}
+header{height:96px}
+.letter{position:relative;isolation:isolate;padding:24px;display:grid;grid-template-columns:55% 45%;background:repeating-linear-gradient(130deg,#bf4b37 0 18px,#fffaee 18px 34px,#2d657d 34px 52px,#fffaee 52px 68px);box-shadow:0 14px 36px #233f4d12,2px 3px 4px #243c481a}
+.letter:before{content:"";position:absolute;inset:7px;background:#fffbef;z-index:-1}
+.picture{min-height:362px;position:relative}
+.picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 65%}
+.message{padding:0 8.5% 18px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.postmark{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:10px}
+.postmark span{font:700 13px/1.2 var(--mono);border:1.5px solid;padding:5px 9px 4px;letter-spacing:.16em;transform:rotate(-4deg);color:#245978}
+.postmark svg{width:132px;height:76px;color:#b84b37;transform:rotate(-9deg)}
+h1{font:600 clamp(40px,4.1vw,56px)/1.35 "Songti SC","STSong","Source Han Serif SC",serif;letter-spacing:.08em;margin:8px 0 17px}
+.message p{line-height:1.9;margin-bottom:6px;font-size:clamp(16px,1.39vw,18px)}
+.post-links{margin-top:27px;gap:24px;font-size:16px;flex-wrap:wrap}
+.post-links a{display:flex;align-items:center;gap:8px;color:var(--red);padding:3px 0 8px;border-bottom:1.5px solid;font-weight:550}
+.post-links a:hover{text-decoration:none;color:#165773}
+.writing{padding:50px 2% 36px}
+.writing h2{font-family:"Songti SC","STSong",serif;font-size:24px;letter-spacing:.12em}
+.posts time{font-family:var(--mono)}
+footer{border:none;justify-content:center;font:italic 15px Georgia,"Songti SC",serif;letter-spacing:.04em}
+footer i{flex:1;border-top:1px solid var(--line)}
+@media(max-width:990px){
+ .post-office{width:93%}.letter{grid-template-columns:50% 50%;padding:18px}.message{padding:0 6% 15px}.wide{display:none}.post-links{gap:15px}.postmark svg{width:109px}
+}
+@media(max-width:760px){
+ .post-office{width:91%}header{height:76px}.post-logo{font-size:23px}.post-logo svg{width:26px}
+ .letter{display:block;padding:15px}.letter:before{inset:5px}.picture{min-height:0;aspect-ratio:1.78}.message{position:relative;padding:28px 10px 20px}
+ .postmark{display:block;position:absolute;top:11px;right:5px;width:27%}.postmark span{display:none}.postmark svg{width:100%;height:auto}
+ h1{font-size:clamp(28px,8.3vw,37px);margin:0 0 18px}.message p{line-height:1.8}.post-links{margin-top:17px;gap:21px}
+ .post-links a{gap:6px}.writing{padding:38px 0 20px}.writing h2{font-size:21px}
+}
+@media(max-width:355px){.post-links{font-size:15px;gap:14px}.message{padding-inline:4px}}

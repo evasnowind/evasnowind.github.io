@@ -1,0 +1,44 @@
+body{background:#fcfcf5;--muted:#4a695d;--line:#264c3b38;color:#1c493b}
+.guide{width:min(90%,1200px);margin:auto}
+header strong{font-size:25px;letter-spacing:-.04em}
+header strong span{font-size:16px;letter-spacing:.12em;margin-left:4px;font-weight:500}
+header .icon{width:39px;height:39px}
+fieldset{position:relative;isolation:isolate;background:#f4f4e8;border:1px solid #c2d0bb;border-radius:5px;overflow:hidden}
+.switch{position:absolute;right:3%;top:6%;display:flex;align-items:center;background:#fffef6;border:1px solid #b4c0a9;border-radius:6px;padding:4px;box-shadow:0 3px 10px #294c3610;z-index:2}
+.switch label{cursor:pointer;padding:9px 15px;display:flex;align-items:center;gap:6px;border-radius:3px;font-size:14px;font-weight:550}
+.switch label:hover{background:#ebeddf}
+#map:checked ~ .switch [for=map],#list:checked ~ .switch [for=list]{color:#ffffef;background:#245646}
+#map:focus-visible ~ .switch [for=map],#list:focus-visible ~ .switch [for=list]{outline:2px solid #ad401b;outline-offset:4px}
+.intro{position:absolute;z-index:1;left:5%;top:11%;pointer-events:none}
+h1{font:bold clamp(36px,4.2vw,62px)/1.25 "Songti SC","STSong",serif;letter-spacing:.04em}
+.intro p{margin-top:18px;line-height:1.8;font-size:17px}
+.maplinks{position:relative;aspect-ratio:2.05;min-height:430px}
+.chart{position:absolute;inset:0}
+.marker{display:flex;align-items:center;gap:12px;color:#fffef4;background:#1f5544;border:2px solid #fffeef;font-weight:600;letter-spacing:.03em;box-shadow:0 4px 14px #2f4c3736;padding:15px 23px;border-radius:5px}
+.marker small{display:none;font-size:15px;line-height:1.65;letter-spacing:0;font-weight:400}
+.marker .icon{width:26px;height:26px}
+.marker:hover{background:#123f2c;box-shadow:0 5px 16px #34462b46}
+.journal{left:25%;bottom:32%}.mountains{left:74%;bottom:66%}
+#map:checked ~ .maplinks .marker{position:absolute;font-size:19px;transform:translate(-50%,-18px);white-space:nowrap}
+#map:checked ~ .maplinks .marker:before{content:"";position:absolute;left:50%;top:100%;border-top:10px solid #1f5544;border-inline:9px solid transparent;transform:translateX(-50%)}
+#map:checked ~ .maplinks .marker:after{content:"";width:14px;height:14px;border-radius:50%;background:#f76525;border:3px solid #fffff1;box-shadow:0 0 0 1px #a63712;position:absolute;left:50%;top:calc(100% + 20px);transform:translate(-50%,-50%)}
+#map:checked ~ .maplinks:after{content:"N";position:absolute;bottom:6%;right:4%;background:conic-gradient(from 160deg at 50% 0,#284e3f 20deg,#fcfcf5 0 40deg,transparent 0) no-repeat top center/24px 32px;padding:34px 10px 0;font:bold 14px/1 Georgia,serif}
+#list:checked ~ .maplinks{aspect-ratio:auto;padding:235px 5% 5%;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#list:checked ~ .maplinks .chart{display:none}
+#list:checked ~ .maplinks .marker{font-size:22px;gap:18px;padding:26px}
+#list:checked ~ .maplinks small{display:block;margin-top:7px}
+.writing{padding:42px 3%}.writing h2{font-size:23px;letter-spacing:.04em}
+.posts strong{grid-column:1;grid-row:1}.posts time{order:2;text-align:right}.posts a{grid-template-columns:1fr 7em 7em}
+@media(max-width:925px){.intro p{font-size:16px}.intro{left:4%;top:10%}.switch{top:4%}#list:checked ~ .maplinks .marker{padding:20px}}
+@media(max-width:760px){
+ .guide{width:92%}header strong{font-size:22px}header strong span{display:none}header .icon{width:33px}
+ fieldset{border-radius:3px}.intro{position:static;padding:68px 6% 10px}h1{font-size:33px}.intro p{margin-top:9px;font-size:16px}
+ .switch{top:12px;right:12px;padding:3px}.switch label{padding:7px 11px}
+ .maplinks{min-height:0;height:clamp(300px,75vw,380px);aspect-ratio:auto}
+ .chart path[opacity]{stroke-width:1.6}.chart{mask-image:linear-gradient(transparent,#000 16%)}.chart .clearing{display:none}
+ #map:checked ~ .maplinks .marker{font-size:16px;padding:11px 14px;gap:8px}.marker .icon{width:21px;height:21px}
+ #list:checked ~ .maplinks{padding:12px 5% 25px;display:flex;flex-direction:column;gap:14px;height:auto}
+ #list:checked ~ .maplinks .marker{font-size:18px;padding:17px;gap:12px}
+ .writing{padding:35px 2%}.posts a{grid-template-columns:1fr auto}.posts strong{grid-column:1/-1}.posts time{text-align:right}
+}
+@media(max-width:365px){.intro p{font-size:15px}#map:checked ~ .maplinks .marker{padding:10px;gap:6px}.mountains{left:72%}}

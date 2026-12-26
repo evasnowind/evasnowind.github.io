@@ -1,0 +1,42 @@
+body{background:#c8f2ef;color:#162f44}
+.arcade{margin:auto;width:min(87%,1560px);min-height:100svh;display:flex;flex-direction:column}
+header,h1,main,nav,.receipt>div:not([hidden]){display:flex;align-items:center}
+header{justify-content:space-between;padding:clamp(32px,5.7vh,96px) 0}
+h1{font:800 clamp(24px,2vw,38px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em;gap:.43em}
+h1 i{display:block;width:1.08em;aspect-ratio:1;border:2.3px solid;border-radius:50%;transform:rotate(-32deg);background:linear-gradient(#ff5140 48%,#122e42 48% 54%,#fff9ec 54%)}
+nav{font-size:16px;font-weight:550;gap:clamp(18px,2.9vw,46px)}
+main{justify-content:space-between;flex:1;padding:1vh 5% 10vh}
+.prize{width:51%}
+h2{font-size:clamp(54px,min(6vw,10vh),132px);font-weight:900;letter-spacing:-.048em;line-height:1.18;-webkit-text-stroke:.028em}
+h2 span{color:#e74232}
+.prize p{font-size:clamp(17px,1.27vw,27px);margin:1.75em 0 2.15em;line-height:1.75}
+button{cursor:pointer}
+#draw{display:block;font-size:clamp(18px,1.45vw,26px);background:#ffcc38;color:#122c3a;border:2px solid;border-radius:50px;box-shadow:3px 5px #162f44;font-weight:650;padding:.8em 2.6em;transition:.14s}
+#draw:hover{box-shadow:4px 8px #162f44;transform:translateY(-3px)}
+#draw:active{box-shadow:1px 1px #162f44;transform:translate(2px,4px)}
+.receipt{margin-top:clamp(44px,6vh,92px);min-height:4.2em}
+.receipt>div:not([hidden]){gap:20px;flex-wrap:wrap}
+.receipt b,.receipt time{font-weight:400;color:#385d68;font-size:15px}
+.receipt a{font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:5px;line-height:1.65;text-decoration-thickness:1px}
+.receipt a:hover{color:#b51c12}
+.receipt>div:not(#before,[hidden]){display:grid;gap:6px;animation:reveal .28s ease-out both}
+@keyframes reveal{from{transform:translateY(8px);opacity:0}}
+.toy{position:relative;width:min(49%,63svh);aspect-ratio:520/620}
+.machine{position:absolute;inset:0}
+#lever{position:absolute;left:30.8%;top:65%;width:17.7%;aspect-ratio:1;border-radius:50%;padding:0;border:0;
+background:radial-gradient(circle at 40% 35%,#586370,#222a38 68%);box-shadow:0 3px 3px #7a49358c,0 0 0 4px #cfbfa8;transition:transform .25s}
+#lever:focus-visible{outline:4px solid #1e52cc;outline-offset:6px}
+#lever span{display:block;background:linear-gradient(#fbfbf3,#aeada9);width:90%;height:33%;border-radius:12%/34%;margin:auto;box-shadow:0 4px 4px #0006;transform:rotate(-26deg)}
+#lever:hover{transform:scale(1.08)}
+#exitBall{opacity:0}
+.toy.ready #exitBall{opacity:1}
+@media(max-width:900px){main{padding-inline:0}.arcade{width:91%}.prize p{font-size:16px}.receipt>div:not([hidden]){gap:13px}}
+@media(max-width:710px){
+ header{padding:26px 0}.arcade{width:89%}nav{font-size:14px;gap:14px}
+ main{flex-direction:column;justify-content:center;padding:16px 0 25px}.prize{display:contents}
+ h2{font-size:clamp(33px,8.55vw,63px);text-align:center}h2 br{display:none}
+ .prize p{margin:13px 0 5px;text-align:center}.toy{width:min(78vw,38vh,385px)}
+ #draw{order:2;font-size:17px;padding:12px 41px}.receipt{order:3;text-align:center;margin-top:30px}
+ .receipt a{font-size:16px}.receipt>div:not([hidden]){justify-content:center}
+}
+@media(max-width:430px){nav a:last-child{display:none}.prize p{font-size:15px}}

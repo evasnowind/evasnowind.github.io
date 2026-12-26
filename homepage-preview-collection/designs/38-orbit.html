@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prayer 个人网站首页设计探索：微型星系"><title>微型星系 · Prayer 首页方案</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/38-orbit.css"></head><body class="design-38-orbit">
+    <div class="universe">
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <h1><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="22" cy="22" r="14"/><ellipse cx="22" cy="22" rx="23" ry="6" transform="rotate(-36 22 22)"/><circle cx="29" cy="8" r="3.8" fill="#f8c886" stroke="#0d1324"/></svg>Prayer <span>Orbit</span></h1>
+        <nav><a href="https://github.com/evasnowind" class="" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml" class="" target="_blank" rel="noopener noreferrer">RSS</a></nav>
+      </header>
+      <main aria-label="选择行星">
+        <svg class="orbits" viewBox="0 0 1200 620" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><g transform="rotate(-12 600 310)"><ellipse class="orbit" cx="600" cy="310" rx="158" ry="100"/><ellipse class="orbit" cx="600" cy="310" rx="264" ry="154"/><ellipse class="orbit" cx="600" cy="310" rx="394" ry="213"/><ellipse class="orbit" cx="600" cy="310" rx="540" ry="267"/></g></svg>
+        <div class="sun" aria-hidden="true"></div>
+        <a href="/blog/" class="planet" target="_blank" rel="noopener noreferrer"><i class="sphere ocean" aria-hidden="true"></i><span>技术博客<small>Journal</small></span></a><a href="/snowy-realm/" class="planet" target="_blank" rel="noopener noreferrer"><i class="sphere ice" aria-hidden="true"></i><span>雪中世界<small>Atlas</small></span></a><a href="/archives/" class="planet" target="_blank" rel="noopener noreferrer"><i class="sphere rust" aria-hidden="true"></i><span>文章归档<small>Archive</small></span></a><a href="/2026/12/19/demystifying-evals-for-ai-agents/" class="planet" target="_blank" rel="noopener noreferrer"><i class="sphere ring" aria-hidden="true"></i><span>AI Agent 评估详解<small>Featured</small></span></a>
+      </main>
+      <footer>
+        <p>点一颗行星，去看看。</p>
+        <button type="button" id="spin"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="18.5" cy="5.5" r="2.5" fill="currentColor"/></svg>转动星轨</button>
+      </footer>
+    </div><script>(() => {
+  const orbit = document.querySelector('main');
+  const planets = Array.from(orbit.querySelectorAll('.planet'));
+  const mobile = matchMedia('(max-width:800px)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const spin = document.getElementById('spin');
+  const svg = orbit.querySelector('.orbits');
+  const paths = Array.from(svg.querySelectorAll('ellipse.orbit'));
+  const desktopCurves = paths.map(e=>[+e.getAttribute('rx'),+e.getAttribute('ry')]);
+  const narrowCurves = [[350,205],[409,224],[460,253],[515,275]];
+  const {cos,sin,PI,pow,sqrt,max,min,abs,floor} = Math;
+  const stops = [[180,330,240,60],[360,510,330,240],[540,750,600,330],[720,930,780,600]];
+  let group=0, frame, curves, angles;
+  function layout(n){
+    if(mobile.matches) return [135,315,225,45].map(a=>a+90*n);
+    return stops[n%stops.length].map(a=>a+720*floor(n/stops.length));
+  }
+  function resize(){
+    cancelAnimationFrame(frame);
+    curves=mobile.matches?narrowCurves:desktopCurves;
+    svg.setAttribute('preserveAspectRatio','none');
+    svg.querySelector('g').setAttribute('transform',mobile.matches?'rotate(0)':'rotate(-12 600 310)');
+    paths.forEach((e,i)=>{
+      e.setAttribute('rx',curves[i][0]);
+      e.setAttribute('ry',curves[i][1]);
+    });
+    angles=layout(group);
+    place();
+  }
+  function place() {
+    const r=mobile.matches?0:-PI/15;
+    planets.forEach((p,i)=>{
+      const a=angles[i]*PI/180;
+      const x=curves[i][0]*cos(a), y=curves[i][1]*sin(a);
+      const dx=x*cos(r)-y*sin(r),dy=x*sin(r)+y*cos(r);
+      p.style.left=(50+dx/12)+'%';
+      p.style.top=(50+dy/6.2)+'%';
+    });
+  }
+  spin.onclick=()=>{
+    cancelAnimationFrame(frame);
+    const from=angles.slice();
+    const target=layout(++group);
+    const start=performance.now();
+    spin.style.setProperty('--turn',group*150+'deg');
+    function move(now){
+      const t=reduced.matches?1:min(1,max(0,(now-start)/1140));
+      const a=t*t*(3-2*t);
+      angles=from.map((angle,i)=>angle+(target[i]-angle)*a);
+      place();
+      if(t<1)frame=requestAnimationFrame(move);
+    }
+    move(start);
+  };
+  mobile.addEventListener('change',resize);
+  resize();
+
+  // Rasterize the illuminated spheres only once, then move them with their links.
+  let seed=7743;
+  function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  const data=Float32Array.from({length:65536},rand);
+  const sample=(x,y)=>data[(x&255)+((y&255)<<8)];
+  const lerp=(a,b,f)=>a+(b-a)*f;
+  const smooth=t=>t*t*(3-2*t);
+  function noise(x,y){
+    const a=floor(x),b=floor(y),u=smooth(x-a),v=smooth(y-b);
+    return lerp(lerp(sample(a,b),sample(a+1,b),u),lerp(sample(a,b+1),sample(a+1,b+1),u),v);
+  }
+  function layers(x,y) {
+    let f=0,amp=.53;
+    for(let k=0;k<6;k++){
+      f+=noise(x,y)*amp;
+      const tx=1.67*x-1.29*y;
+      y=1.29*x+1.67*y;x=tx;
+      amp*=.49;
+    }
+    return f;
+  }
+  const palette=[
+    [[157,56,17],[255,136,19],[255,204,59],[255,251,182]],
+    [[7,20,87],[7,82,166],[56,195,223],[227,250,255]],
+    [[46,98,163],[139,208,237],[218,239,255],[255,253,255]],
+    [[99,35,44],[179,69,36],[239,112,61],[255,205,154]],
+    [[68,48,110],[160,119,157],[247,190,165],[255,244,206]]
+  ];
+  [orbit.querySelector('.sun'),...orbit.querySelectorAll('.sphere')].forEach((el,i)=>{
+    const c=document.createElement('canvas'),ctx=c.getContext('2d');
+    const size=c.width=c.height=i===0?310:220;
+    const pixels=ctx.createImageData(size,size),col=palette[i],dir=[0,-1,1,-1,1][i];
+    for(let row=0;row<size;row++){
+      for(let x=0;x<size;x++){
+        const u=2*(x+.5)/size-1,v=2*(row+.5)/size-1;
+        const zz=1-u*u-v*v;
+        if(zz<0)continue;
+        const z=sqrt(zz),id=4*(row*size+x);
+        const h=(.91*v-.32*u+.09*z);
+        let surface=layers(6*u+z*2+i*4,6*v+z*3);
+        let light=.12+.94*sqrt(max(0,.62*z-.69*dir*u+.22*v));
+        let rim=pow(1-z,3)*(.5+light*.6);
+        if(i===0){
+          surface=.2+surface*.88+.12*rand()-.24*z;
+          light=1.08;rim*=.5;
+        }else if(i===1||i===4){
+          surface=.08+layers(1.8*u+i,22*h+2.8*surface)*.97+(rand()-.5)*.1;
+        }else if(i===2){
+          surface=.2+.78*surface+.12*layers(50*u,50*v);
+        }else surface=surface*.97+.13*rand();
+        const d=min(2.999,max(0,surface*3)),j=floor(d);
+        for(let channel=0;channel<3;channel++){
+          pixels.data[id+channel]=lerp(col[j][channel],col[j+1][channel],d-j)*light+rim*col[3][channel]*.6;
+        }
+        pixels.data[id+3]=255;
+      }
+    }
+    ctx.putImageData(pixels,0,0);
+    el.append(c);
+  });
+  const sky=document.querySelector('.universe>canvas');
+  const ctx=sky.getContext('2d');
+  const stars=Array.from({length:1300},()=>[rand(),rand(),rand(),rand()]);
+  function paint(){
+    const w=sky.clientWidth,h=sky.clientHeight,d=Math.min(devicePixelRatio,2);
+    if(!w||!h)return;
+    sky.width=w*d;sky.height=h*d;
+    ctx.setTransform(d,0,0,d,0,0);
+    for(const [u,v,r,b] of stars){
+      const x=u*w,y=v*h;
+      ctx.globalAlpha=.12+b*.68;
+      ctx.fillStyle=b>.9?'#ffe5bf':'#cbddff';
+      ctx.beginPath();ctx.arc(x,y,.32+pow(r,5)*.8,0,PI*2);ctx.fill();
+      if(r>.985&&b>.64){ctx.fillRect(x-3.5,y-.4,7,.8);ctx.fillRect(x-.4,y-3.5,.8,7);}
+    }
+  }
+  new ResizeObserver(paint).observe(sky);
+})();
+</script></body></html>

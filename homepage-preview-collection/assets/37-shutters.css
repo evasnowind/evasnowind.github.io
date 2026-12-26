@@ -1,0 +1,28 @@
+body{background:#fafaf7;color:#191919}
+.portfolio{width:min(90%,1820px);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between}
+header,h1,.head,footer,footer a{display:flex;align-items:center}
+header,footer,.head{justify-content:space-between}
+header{padding:clamp(28px,5vh,90px) 0}
+h1{font:600 clamp(34px,3.3vw,74px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.067em;gap:.35em}
+h1 span{width:1.08em;height:.82em;background:repeating-linear-gradient(90deg,#d64321 0 .14em,transparent .14em .23em);transform:skew(-19deg);margin-left:.12em}
+nav{font:500 16px "Helvetica Neue",sans-serif;gap:36px}
+main{display:flex;gap:clamp(14px,1.5vw,35px);align-items:flex-start}
+.pane{min-width:0;flex:1;transition:flex-grow .55s cubic-bezier(.25,.65,.23,1)}
+.crop{height:clamp(355px,min(38vw,55vh),770px);overflow:hidden;background:#ddd}
+.crop img{display:block;width:100%;height:100%;object-fit:cover}
+.pane:nth-child(1) img{object-position:49% 50%}
+.head{padding:clamp(18px,1.8vw,36px) 0 10px}
+h2{font-weight:550;font-size:clamp(22px,1.95vw,42px);letter-spacing:.035em}
+i{font:italic clamp(16px,1.4vw,27px) Georgia,serif;color:#4f4f4d}
+.pane p{color:#545450;line-height:1.7;font-size:clamp(16px,1.15vw,23px);text-wrap:pretty}
+.pane:is(:hover,:focus-visible) h2,footer a:hover{color:#c8391e}
+footer{gap:16px;font-size:15px;margin-top:clamp(28px,4.7vh,80px);border-top:1px solid #c0c0bc;padding:clamp(24px,3.8vh,60px) 0}
+footer a{gap:24px;font-weight:500}footer em{font-style:normal;font-size:14px;color:#676767}
+@media(min-width:960px){.pane:is(:hover,:focus-visible){flex-grow:1.74}}
+@media(min-width:760px) and (max-width:1100px){i{display:none}.crop{height:42vw}.pane p{font-size:15px}}
+@media(max-width:759px){
+ header{padding:28px 0 34px}nav{font-size:14px;gap:24px}main{flex-direction:column;gap:28px}
+ .pane{width:100%;position:relative;display:flex;align-items:center;gap:5%}
+ .crop{width:50%;height:clamp(124px,24vh,210px);flex-shrink:0}.head{flex-direction:column;gap:4px;align-items:flex-start;padding:0}
+ h2{font-size:clamp(19px,5vw,27px)}.pane p{display:none}i{font-size:17px}footer{flex-wrap:wrap}footer>span{display:none}
+}

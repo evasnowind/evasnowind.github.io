@@ -1,0 +1,45 @@
+body{color:#17243e;--blue:#204deb;background:radial-gradient(ellipse 62% 64% at 50% 36%,#fff 0,#fbfcff 52%,#f1f5ff 100%);min-height:100svh;background-attachment:fixed}
+header,header span,h1,form,.keywords,.quick,.quick a{display:flex;align-items:center}
+header{padding:32px 5.3%;justify-content:space-between}
+header span{font-weight:650;letter-spacing:.025em;gap:10px;font-size:18px}
+header svg{width:33px;height:33px}nav{color:#344462;gap:32px}
+main{width:min(760px,88%);margin:auto;padding:clamp(75px,13vh,220px) 0 50px;transition:padding-top .22s}
+main.active{padding-top:16px}
+h1{justify-content:center;color:var(--blue);font:750 clamp(62px,6.8vw,98px)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.076em;gap:.15em;margin:0 auto 44px;transition:font-size .22s,margin .22s}
+h1 svg{width:.97em;height:.97em;margin-top:.06em;transform:rotate(-10deg);transition:transform .5s}
+h1:hover svg{transform:rotate(12deg)}
+.active h1{font-size:48px;margin-bottom:25px}
+form{background:white;border:1px solid #c2d0fa;border-radius:100px;box-shadow:0 14px 48px -12px #305dda33,0 3px 14px #5373dd0d;padding:9px 9px 9px 26px;gap:16px}
+form:focus-within{outline:2px solid #3663ff;outline-offset:-1px}
+label svg{width:24px;height:24px;color:#526381}
+input{width:0;min-width:0;flex:auto;line-height:1.6;font-size:18px;border:0;outline:0;background:none;color:inherit;font-family:inherit}
+input::placeholder{color:#6a7893}
+kbd{border:1px solid #d6deee;padding:3px 9px;border-radius:6px;color:#657595;background:#f9fbff;font:15px monospace}
+.active kbd{display:none}
+button{border:0;cursor:pointer;border-radius:50px;color:inherit;background:none}
+#clear{font-size:25px;color:#647796}
+.submit{font-weight:500;letter-spacing:.05em;color:white;background:var(--blue);padding:15px 33px}
+.submit:hover{background:#133dc9}
+.keywords{margin:26px auto 0;gap:10px;justify-content:center;flex-wrap:wrap}
+.keywords button{font-size:14px;line-height:1.45;background:#eaf0ff;color:#395587;padding:7px 15px}
+.keywords button:hover,.keywords button[aria-pressed=true]{background:#d8e4ff;color:#143ec5}
+.quick{margin:clamp(60px,10vh,116px) auto 25px;justify-content:center}
+.quick a{gap:12px;padding:0 38px;font-size:18px;font-weight:550}
+.quick a+a{border-left:1px solid #bdcbe5}
+.quick svg{width:25px;height:25px;color:var(--blue)}
+.quick a:hover,nav a:hover{color:var(--blue)}
+.active .quick{margin-top:40px}
+#results{margin:40px auto 0;width:94%}
+#summary{color:#536888;font-size:14px}
+#summary button{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+#hits a{display:block;border-bottom:1px solid #dde4f2;padding:18px 0;line-height:1.55}
+#hits strong{font-size:18px;color:#173dbd}#hits a:hover strong{text-decoration:underline}
+#hits p{margin-top:6px;overflow-wrap:anywhere;color:#445879}
+mark{background:#daff91;color:inherit}
+@media(max-width:680px){
+ header{padding:24px 5%}header span{font-size:16px;gap:6px}header svg{width:24px}nav{font-size:13px;gap:15px}
+ main{width:92%;padding-top:14vh}form{padding:6px 6px 6px 14px;gap:7px}kbd{display:none}input{font-size:16px}
+ .submit{font-size:15px;padding:11px 19px}label svg{width:20px;height:20px}.keywords{gap:6px}.keywords button{font-size:13px;padding:7px 10px}
+ .quick a{padding:0 19px;font-size:16px;gap:8px}.quick svg{width:22px;height:22px}
+}
+@media(max-width:360px){nav a:last-child,label{display:none}.keywords button{padding:6px 8px}.quick a{padding:0 14px}}

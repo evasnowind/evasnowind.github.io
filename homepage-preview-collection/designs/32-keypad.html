@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prayer 个人网站首页设计探索：键帽工坊"><title>键帽工坊 · Prayer 首页方案</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/32-keypad.css"></head><body class="design-32-keypad">
+    <main>
+      <header><h1>Prayer<span>.</span></h1><p>个人快捷键盘</p></header>
+      <div class="pad">
+        <div class="rack">
+          <nav aria-label="网站快捷键"><a data-key="b" aria-keyshortcuts="B" href="/blog/" class="key coral" target="_blank" rel="noopener noreferrer"><span><kbd>B</kbd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg><b>技术博客</b></span></a><a data-key="s" aria-keyshortcuts="S" href="/snowy-realm/" class="key sea" target="_blank" rel="noopener noreferrer"><span><kbd>S</kbd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 19 8.5 5l4 7 3-5 7.5 12H1Zm4-7 3.5 1 2-3m2 2 4 7"/></svg><b>雪中世界</b></span></a><a data-key="a" aria-keyshortcuts="A" href="/archives/" class="key " target="_blank" rel="noopener noreferrer"><span><kbd>A</kbd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v5H2zM4 9v11h16V9m-10 4h4"/></svg><b>文章归档</b></span></a><a data-key="g" aria-keyshortcuts="G" href="https://github.com/evasnowind" class="key " target="_blank" rel="noopener noreferrer"><span><kbd>G</kbd><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg><b>GitHub</b></span></a><a data-key="r" aria-keyshortcuts="R" href="/atom.xml" class="key " target="_blank" rel="noopener noreferrer"><span><kbd>R</kbd><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="1.2" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><b>RSS</b></span></a></nav>
+          <aside>
+            <div class="grille" aria-hidden="true"></div>
+            <button type="button" id="shuffle" aria-label="随机换一篇文章"><span class="dial"></span><span>随机换一篇</span></button>
+          </aside>
+        </div>
+        <div class="plate"><b>PRAYER &nbsp; / &nbsp; MACRO PAD</b><i></i><span>点击键帽，或按对应字母键</span></div>
+      </div>
+      <section><h2>推荐阅读</h2><div id="pick" aria-live="polite"><a href="/2026/12/22/fit-for-the-race-ai-native-organization-key-takeaways/" class="" target="_blank" rel="noopener noreferrer">AI 原生组织的解剖</a><a href="/2026/12/19/demystifying-evals-for-ai-agents/" class="" target="_blank" rel="noopener noreferrer">AI Agent 评估详解</a><a href="/2026/12/03/your-ambition-is-your-agents-bottleneck-summary/" class="" target="_blank" rel="noopener noreferrer">你的野心是你 Agent 的瓶颈</a><a href="/2026/11/18/more-ambitious-ai-prompt-templates/" class="" target="_blank" rel="noopener noreferrer">让 AI 承担更大的任务</a><a href="/2026/11/18/ai-prompt-toolkit-khazix/" class="" target="_blank" rel="noopener noreferrer">把问题交给 AI 之前，先选对提问方式</a><a href="/2026/11/11/first-run-the-tests/" class="" target="_blank" rel="noopener noreferrer">先运行测试</a><a href="/2026/11/09/ai-friendly-legacy-systems-codegraph-gitnexus-graphify-llm-wiki/" class="" target="_blank" rel="noopener noreferrer">如何让 3 年老系统对 AI 更友好？</a><a href="/2026/11/05/components-of-a-coding-agent/" class="" target="_blank" rel="noopener noreferrer">编码 Agent 的组成部分</a><a href="/2026/11/05/my-ai-adoption-journey/" class="" target="_blank" rel="noopener noreferrer">我的 AI 使用之旅</a><a href="/2026/11/03/critical-thinking-when-agents-do-the-work/" class="" target="_blank" rel="noopener noreferrer">当 Agent 承担工作时，如何保持批判性思维</a><a href="/2026/11/03/how-to-be-more-ambitious/" class="" target="_blank" rel="noopener noreferrer">如何更有雄心：写给使用模型的人类的教程</a></div></section>
+    </main><script>(() => {
+  const keys = [...document.querySelectorAll('[data-key]')];
+  const tracks = [...document.querySelectorAll('#pick a')];
+  const dial = document.getElementById('shuffle');
+  let track = 0;
+  let angle = -40;
+  function shuffle(){
+    tracks[track].hidden = true;
+    track = (track+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length;
+    tracks[track].hidden = false;
+    angle += 68;
+    dial.style.setProperty('--turn',angle+'deg');
+  }
+  tracks.forEach((a,i)=>{a.hidden=i!==track});
+  dial.addEventListener('click',shuffle);
+  document.addEventListener('keydown',event=>{
+    if(event.repeat||event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||
+       event.defaultPrevented||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;
+    const key=keys.find(k=>k.dataset.key===event.key.toLowerCase());
+    if(!key)return;
+    event.preventDefault();
+    key.classList.add('pressed');
+    setTimeout(()=>key.classList.remove('pressed'),180);
+    key.click();
+  });
+})();
+</script></body></html>

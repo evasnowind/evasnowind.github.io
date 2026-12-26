@@ -1,0 +1,41 @@
+body{color:#f7f4ea;background:#080e1d;font-family:"Helvetica Neue","PingFang SC",sans-serif}
+.universe{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#262236 0,#10172d 26%,#080f20 58%,#050917 90%)}
+.universe>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header,footer,h1,button{display:flex;align-items:center}
+header,footer{width:89%;margin:0 auto;justify-content:space-between;position:relative;z-index:1}
+header{padding:clamp(26px,4.8vh,84px) 0 0}
+h1{font-size:clamp(22px,1.86vw,43px);letter-spacing:-.03em;font-weight:500}
+h1 svg{width:1.45em;height:1.45em;margin-right:.52em;color:#efc393}
+h1 span{font-weight:300;color:#bbc7e3;margin-left:.25em}
+nav{font-size:15px;letter-spacing:.09em;gap:3vw}
+main{position:relative;align-self:center;width:min(90vw,142svh);aspect-ratio:1200/620;container-type:inline-size;margin-block:14px 30px}
+.orbits{position:absolute;inset:0;color:#a5b5dc59;overflow:visible}
+.planet,.sun{position:absolute;left:50%;top:50%;width:var(--diameter);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:block}
+.sun{--diameter:12.4%;background:radial-gradient(circle at 40% 40%,#fff6ce,#ff9e32 80%);box-shadow:0 0 .6cqw #ffd88d,0 0 2cqw #f38527,0 0 6cqw #f6791777,0 0 11cqw #e56f2270}
+.sun canvas,.sphere canvas{width:100%;height:100%;display:block;border-radius:50%}
+.sphere{display:block;position:relative;width:100%;height:100%;border-radius:50%;transition:transform .33s;box-shadow:0 0 1.8cqw var(--aura)}
+.planet:has(.ocean){--diameter:10%;--aura:#38baff66}
+.planet:has(.ice){--diameter:9%;--aura:#a5caee70}
+.planet:has(.rust){--diameter:4.6%;--aura:#d060382e}
+.planet:has(.ring){--diameter:6.6%;--aura:#e3b57c44}
+.ocean{background:#347dbc}.ice{background:#adc4dc}.rust{background:#ca6943}.ring{background:#c79b87}
+.ring:before,.ring:after{content:"";position:absolute;inset:27% -53%;background:radial-gradient(ellipse closest-side,#0000 61%,#eccaa69e 62% 72%,transparent 73% 74%,#edcea887 75% 80%,#e7c598a1 81% 89%,transparent 90% 92%,#e7c598c4 93% 94%,#d1ac7999 95% 98%,transparent);transform:rotate(-24deg);border-radius:50%;clip-path:inset(0 0 50% 0);z-index:-1}
+.ring:after{z-index:1;clip-path:inset(50% 0 0)}
+.planet span{position:absolute;top:calc(100% + 1.1cqw);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:clamp(16px,1.64cqw,34px);font-weight:500;letter-spacing:.08em;text-shadow:0 2px 5px #040714,0 0 14px #030717,0 0 14px #030717}
+.planet:has(.rust,.ring) span{font-size:clamp(15px,1.32cqw,24px)}
+.planet small{display:block;font-size:clamp(12px,1cqw,18px);margin-top:.33em;color:#b8c4e2;letter-spacing:.16em;text-transform:uppercase}
+.planet:is(:hover,:focus-visible){color:#ffcc98;z-index:2}
+.planet:is(:hover,:focus-visible) .sphere{transform:scale(1.13)}
+footer{padding:0 0 clamp(30px,5vh,90px);color:#d4d8e4;letter-spacing:.12em}
+button{cursor:pointer;gap:12px;color:inherit;border-radius:28px;letter-spacing:.08em;padding:.77em 1.35em;border:1px solid #a7bbe468;background:#080e1dc4;font-size:15px}
+button:hover{background:#253458}
+button svg{width:1.4em;height:1.4em;color:#f5ba84;transform:rotate(var(--turn,0deg));transition:transform 1s}
+@media(max-width:800px){
+ main{width:min(94vw,65svh);min-width:min(94vw,340px);aspect-ratio:1/1.24;margin-block:10px 32px}
+ .sun{--diameter:20%}.planet:has(.ice,.ocean){--diameter:17%}.planet:has(.ring,.rust){--diameter:12%}
+ .planet span{top:calc(100% + 11px);letter-spacing:.03em}
+ .planet:has(.ring) span{font-size:clamp(13px,3.6vw,15px);letter-spacing:0}
+ header,footer{width:90%}h1{font-size:19px}nav{font-size:14px;gap:16px}
+ footer p{font-size:14px;letter-spacing:0}footer button{font-size:14px;gap:6px;padding:.65em 1em}
+}
+@media(max-width:380px){footer p{max-width:9em}h1 span{display:none}}

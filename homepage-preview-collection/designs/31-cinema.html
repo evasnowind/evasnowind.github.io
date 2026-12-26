@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prayer 个人网站首页设计探索：双片放映"><title>双片放映 · Prayer 首页方案</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/31-cinema.css"></head><body class="design-31-cinema">
+    <header><h1><svg aria-hidden="true" viewBox="0 0 40 40" fill="currentColor"><path transform="rotate(0 20 20)" d="M11.5 3A19 19 0 0 1 30 4L20.5 12.5H6A19 19 0 0 1 11.5 3Z"/><path transform="rotate(60 20 20)" d="M11.5 3A19 19 0 0 1 30 4L20.5 12.5H6A19 19 0 0 1 11.5 3Z"/><path transform="rotate(120 20 20)" d="M11.5 3A19 19 0 0 1 30 4L20.5 12.5H6A19 19 0 0 1 11.5 3Z"/><path transform="rotate(180 20 20)" d="M11.5 3A19 19 0 0 1 30 4L20.5 12.5H6A19 19 0 0 1 11.5 3Z"/><path transform="rotate(240 20 20)" d="M11.5 3A19 19 0 0 1 30 4L20.5 12.5H6A19 19 0 0 1 11.5 3Z"/><path transform="rotate(300 20 20)" d="M11.5 3A19 19 0 0 1 30 4L20.5 12.5H6A19 19 0 0 1 11.5 3Z"/></svg> PRAYER <b>CINEMA</b></h1><nav aria-label="更多链接"><a href="/archives/" class="" target="_blank" rel="noopener noreferrer">文章归档</a><a href="https://github.com/evasnowind" class="" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml" class="" target="_blank" rel="noopener noreferrer">RSS</a></nav></header>
+    <main>
+      <div class="screen" aria-live="polite">
+        <section id="scene0"  aria-label="技术博客">
+          <img src="../assets/orbit35.webp" alt="沙海中的宇航员望向巨大的落日">
+          <div class="title">
+            <p class="kicker">开发手记 &nbsp; / &nbsp; ENGINEERING</p>
+            <h2>代码漫游</h2><p class="subtitle">从一行报错出发，追到系统深处。</p>
+            <a href="/blog/" class="feature" target="_blank" rel="noopener noreferrer">阅读博客</a>
+          </div>
+        </section>
+        <section id="scene1" hidden aria-label="雪中世界">
+          <img src="../assets/winter35.webp" alt="一位旅人在白雪覆盖的山口遥望城楼">
+          <div class="title">
+            <p class="kicker">互动图志 &nbsp; / &nbsp; ATLAS</p>
+            <h2>雪中世界</h2><p class="subtitle">循着书中人的脚步，从北凉出发。</p>
+            <a href="/snowy-realm/" class="feature" target="_blank" rel="noopener noreferrer">打开图志</a>
+          </div>
+        </section></div>
+      <div class="lineup"><p>双片联映<small>DOUBLE FEATURE</small></p>
+        <div class="program">
+          <button type="button" aria-controls="scene0" aria-pressed="true" aria-label="切换到代码漫游">
+            <img src="../assets/orbit35.webp" alt=""><span>代码漫游<small>Engineering</small></span>
+          </button>
+          <a href="/blog/" class="" target="_blank" rel="noopener noreferrer">技术博客</a>
+        </div>
+        <div class="program">
+          <button type="button" aria-controls="scene1" aria-pressed="false" aria-label="切换到雪中世界">
+            <img src="../assets/winter35.webp" alt=""><span>雪中世界<small>Atlas</small></span>
+          </button>
+          <a href="/snowy-realm/" class="" target="_blank" rel="noopener noreferrer">雪中世界</a>
+        </div></div>
+    </main>
+    <script>
+      const switches=document.querySelectorAll('.program button');
+      for(const button of switches)button.onclick=()=>{
+        document.querySelector('.screen').classList.add('switched');
+        for(const other of switches){
+          other.setAttribute('aria-pressed',String(other===button));
+          document.getElementById(other.getAttribute('aria-controls')).hidden=other!==button;
+        }
+      };
+    </script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首页在线式预览 · 40 套方案</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="assets/gallery.css">
+  <script src="assets/designs-data.js" defer></script>
+  <script src="assets/gallery.js" defer></script>
+</head>
+<body>
+  <header class="gallery-header">
+    <div class="gallery-brand"><a class="gallery-monogram" href="/" aria-label="返回首页" title="返回首页">P</a><div><strong>首页在线式预览</strong><small>Prayer · 6 组 · 40 套方案</small></div></div>
+    <div class="gallery-actions">
+      <button id="compare" type="button" aria-haspopup="dialog">本组总览</button>
+      <div class="device-switch" aria-label="预览尺寸"><button type="button" id="desktop" aria-pressed="true">桌面</button><button type="button" id="mobile" aria-pressed="false">手机</button></div>
+      <a id="standalone" href="designs/36-cranes.html" target="_blank" rel="noopener">单独打开</a>
+    </div>
+  </header>
+  <div class="gallery-layout">
+    <aside class="gallery-sidebar">
+      <div class="round-switch" id="rounds" role="group" aria-label="切换方案组"></div>
+      <nav id="design-list" aria-label="首页方案"></nav>
+      <div class="sidebar-note">用左右方向键切换方案。<br>在预览中滚动，或单独打开查看。</div>
+    </aside>
+    <main class="gallery-main">
+      <div class="preview-heading"><div aria-live="polite"><span id="design-count">36 / 40</span><h1 id="design-title">双鹤花窗</h1><p id="design-style">新艺术运动 · 孔雀蓝</p></div><div class="stepper"><button type="button" id="previous" aria-label="上一套首页">上一套</button><button type="button" id="next" aria-label="下一套首页">下一套</button></div></div>
+      <div id="preview-stage" class="preview-stage"><div id="frame-shell" class="frame-shell"><iframe id="preview" title="双鹤花窗 首页预览" src="about:blank"></iframe></div></div>
+      <div class="design-caption"><div id="design-palette" class="palette" aria-hidden="true"></div><div class="caption-text"><p id="design-description"></p><span id="design-reference"></span></div><span class="local-note"><a href="/">返回首页</a></span></div>
+    </main>
+  </div>
+  <dialog id="overview" aria-labelledby="overview-title">
+    <div class="overview-bar"><h2 id="overview-title">本组总览</h2><button id="back" type="button" autofocus>返回预览</button></div>
+    <div id="thumbnails"></div>
+  </dialog>
+  <p id="error" role="alert" hidden>预览资料未能加载。请确认目录完整，或打开单文件版 preview.html。</p>
+</body>
+</html>

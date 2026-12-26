@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prayer 个人网站首页设计探索：剪贴现场"><title>剪贴现场 · Prayer 首页方案</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/33-cutout.css"></head><body class="design-33-cutout">
+    <div class="poster">
+      <header><span><svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0 56 26 75 7 68 32 94 25 75 44 100 50 75 56 94 75 68 68 75 94 56 74 50 100 44 74 25 94 32 68 6 75 25 56 0 50 25 44 6 25 32 32 25 7 44 26Z"/></svg> 数字城堡</span><nav aria-label="更多链接"><a href="/archives/" class="" target="_blank" rel="noopener noreferrer">文章归档</a><a href="https://github.com/evasnowind" class="" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml" class="" target="_blank" rel="noopener noreferrer">RSS</a></nav></header>
+      <main>
+        <div class="stage">
+          <h1>Prayer</h1>
+          <div class="halo" aria-hidden="true"></div>
+          <img class="bust" src="../assets/muse35.webp" alt="戴着耳机的石膏像，发梢落了一只蓝蝴蝶">
+          <div class="flare" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0 56 26 75 7 68 32 94 25 75 44 100 50 75 56 94 75 68 68 75 94 56 74 50 100 44 74 25 94 32 68 6 75 25 56 0 50 25 44 6 25 32 32 25 7 44 26Z"/></svg></div>
+          <a href="/blog/" class="strip read" target="_blank" rel="noopener noreferrer"><small>READ</small>技术博客</a>
+          <a href="/snowy-realm/" class="strip roam" target="_blank" rel="noopener noreferrer"><small>ROAM</small>雪中世界</a>
+          <button id="remix" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-linecap="round" stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01M16 8h.01M8 16h.01"/></svg>换张拼贴</button>
+        </div>
+        <footer><p>写代码，也逛江湖。</p><a href="/2026/12/22/fit-for-the-race-ai-native-organization-key-takeaways/" class="" target="_blank" rel="noopener noreferrer"><span>新文章</span>AI 原生组织的解剖</a></footer>
+      </main>
+    </div>
+    <script>
+     let palette=0;
+     document.querySelector('#remix').addEventListener('click',()=>{
+       palette=(palette+1)%3;
+       document.body.dataset.color=palette;
+     });
+    </script></body></html>

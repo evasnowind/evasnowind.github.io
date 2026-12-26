@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prayer 个人网站首页设计探索：文章扭蛋"><title>文章扭蛋 · Prayer 首页方案</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/39-capsule.css"></head><body class="design-39-capsule">
+    <div class="arcade">
+      <header><h1><i aria-hidden="true"></i>Prayer</h1><nav><a href="/blog/" class="" target="_blank" rel="noopener noreferrer">技术博客</a><a href="/snowy-realm/" class="" target="_blank" rel="noopener noreferrer">雪中世界</a><a href="https://github.com/evasnowind" class="" target="_blank" rel="noopener noreferrer">GitHub</a></nav></header>
+      <main>
+        <div class="prize">
+          <h2>今天，<br>读点什么<span>？</span></h2>
+          <p>转动扭蛋机，从 11 篇技术手记里抽一篇。</p>
+          <button type="button" id="draw">抽一篇</button>
+          <div class="receipt" aria-live="polite">
+            <div id="before"><b>也可以直接去</b><a href="/blog/" class="" target="_blank" rel="noopener noreferrer">技术博客</a><a href="/snowy-realm/" class="" target="_blank" rel="noopener noreferrer">雪中世界</a></div>
+            <div hidden><time>2026.12.22</time><a href="/2026/12/22/fit-for-the-race-ai-native-organization-key-takeaways/" class="" target="_blank" rel="noopener noreferrer">AI 原生组织的解剖</a></div><div hidden><time>2026.12.19</time><a href="/2026/12/19/demystifying-evals-for-ai-agents/" class="" target="_blank" rel="noopener noreferrer">AI Agent 评估详解</a></div><div hidden><time>2026.12.03</time><a href="/2026/12/03/your-ambition-is-your-agents-bottleneck-summary/" class="" target="_blank" rel="noopener noreferrer">你的野心是你 Agent 的瓶颈</a></div><div hidden><time>2026.11.18</time><a href="/2026/11/18/more-ambitious-ai-prompt-templates/" class="" target="_blank" rel="noopener noreferrer">让 AI 承担更大的任务</a></div><div hidden><time>2026.11.18</time><a href="/2026/11/18/ai-prompt-toolkit-khazix/" class="" target="_blank" rel="noopener noreferrer">把问题交给 AI 之前，先选对提问方式</a></div><div hidden><time>2026.11.11</time><a href="/2026/11/11/first-run-the-tests/" class="" target="_blank" rel="noopener noreferrer">先运行测试</a></div><div hidden><time>2026.11.09</time><a href="/2026/11/09/ai-friendly-legacy-systems-codegraph-gitnexus-graphify-llm-wiki/" class="" target="_blank" rel="noopener noreferrer">如何让 3 年老系统对 AI 更友好？</a></div><div hidden><time>2026.11.05</time><a href="/2026/11/05/components-of-a-coding-agent/" class="" target="_blank" rel="noopener noreferrer">编码 Agent 的组成部分</a></div><div hidden><time>2026.11.05</time><a href="/2026/11/05/my-ai-adoption-journey/" class="" target="_blank" rel="noopener noreferrer">我的 AI 使用之旅</a></div><div hidden><time>2026.11.03</time><a href="/2026/11/03/critical-thinking-when-agents-do-the-work/" class="" target="_blank" rel="noopener noreferrer">当 Agent 承担工作时，如何保持批判性思维</a></div><div hidden><time>2026.11.03</time><a href="/2026/11/03/how-to-be-more-ambitious/" class="" target="_blank" rel="noopener noreferrer">如何更有雄心：写给使用模型的人类的教程</a></div>
+          </div>
+        </div>
+        <div class="toy"><svg viewBox="0 0 520 620" class="machine" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="enamel">
+   <stop stop-color="#b9221b"/><stop offset=".09" stop-color="#fd4535"/><stop offset=".22" stop-color="#ff6954"/><stop offset=".45" stop-color="#ff4231"/><stop offset=".8" stop-color="#f42b23"/><stop offset=".96" stop-color="#c41b16"/><stop offset="1" stop-color="#931818"/>
+  </linearGradient>
+  <linearGradient id="glaze" x1=".1" x2=".76" y1="0" y2="1">
+   <stop stop-color="white"/><stop offset=".3" stop-color="#e0fdff" stop-opacity=".13"/><stop offset=".7" stop-color="#4e99bd" stop-opacity=".14"/><stop offset="1" stop-color="#007e8c" stop-opacity=".56"/>
+  </linearGradient>
+  <radialGradient id="globe" cx=".42" cy=".31" r=".77">
+    <stop stop-color="#e4ffff"/><stop offset=".62" stop-color="#b3edeb"/><stop offset=".87" stop-color="#8bd3d4"/><stop offset="1" stop-color="#4cabb9"/>
+  </radialGradient>
+  <radialGradient id="plastic" cx=".29" cy=".23" r=".84">
+   <stop stop-color="#fff" stop-opacity=".53"/><stop offset=".32" stop-color="#fff" stop-opacity=".07"/><stop offset=".55" stop-color="#430d18" stop-opacity="0"/><stop offset=".89" stop-color="#390820" stop-opacity=".35"/><stop offset="1" stop-color="#290817" stop-opacity=".46"/>
+  </radialGradient>
+  <linearGradient id="nickel" x1="0" x2=".25" y1="0" y2="1">
+   <stop stop-color="#fdfbf1"/><stop offset=".56" stop-color="#ffefcf"/><stop offset="1" stop-color="#c2aa8a"/>
+  </linearGradient>
+  <filter id="blur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
+  <clipPath id="tank"><path d="M150 76C46 126 27 275 128 354H392C495 269 472 134 370 76Z"/></clipPath>
+  <g id="orb">
+   <circle r="47" fill="currentColor" stroke="#0d294337" stroke-width="2"/>
+   <path d="M-47 0A47 47 0 0 0 47 0Q0 22-47 0" fill="#fffbeb"/>
+   <path d="M-46 0Q0 22 46 0" stroke="#260b273d" stroke-width="4" fill="none"/>
+   <circle r="47" fill="url(#plastic)"/>
+   <ellipse cx="-18" cy="-27" rx="12" ry="6" transform="rotate(-25 -18 -27)" fill="#fff" opacity=".73"/>
+   <circle cx="-31" cy="-15" r="3" fill="white" opacity=".65"/>
+  </g>
+  <path id="gleam" d="M0-28Q3-3 20 0Q3 3 0 28Q-3 3-20 0Q-3-3 0-28Z" fill="#fff6c1" stroke="#172f46" stroke-width="3" stroke-linejoin="round"/>
+ </defs>
+ <ellipse cx="263" cy="587" rx="204" ry="15" fill="#196674" opacity=".22" filter="url(#blur)"/>
+ <ellipse cx="261" cy="584" rx="166" ry="10" fill="#351b2b" opacity=".22"/>
+ <rect x="120" y="550" width="280" height="37" rx="15" fill="#292c3a"/>
+ <g clip-path="url(#tank)">
+  <rect x="20" y="60" width="480" height="320" fill="url(#globe)"/>
+  <g class="pile">
+   <use href="#orb" color="#ff5740" transform="translate(279 167) rotate(-18)"/>
+   <use href="#orb" color="#ffd126" transform="translate(193 193) rotate(34)"/>
+   <use href="#orb" color="#50c899" transform="translate(349 205) rotate(22)"/>
+   <use href="#orb" color="#6759d7" transform="translate(115 224) rotate(-42)"/>
+   <use href="#orb" color="#148acb" transform="translate(239 261) rotate(-19)"/>
+   <use href="#orb" color="#ff4945" transform="translate(417 251) rotate(27)"/>
+   <use href="#orb" color="#ff8cc7" transform="translate(315 267) rotate(-31)"/>
+   <use href="#orb" color="#ff4b26" transform="translate(175 274) rotate(41)"/>
+   <use href="#orb" color="#ffd32f" transform="translate(391 316) rotate(-20)"/>
+   <use href="#orb" color="#23b08c" transform="translate(120 334) rotate(-17)"/>
+   <use href="#orb" color="#ffc417" transform="translate(259 207) rotate(24)"/>
+   <use href="#orb" color="#6f61e5" transform="translate(292 346) rotate(-50)"/>
+   <use href="#orb" color="#ff83a4" transform="translate(204 342) rotate(-24)"/>
+  </g>
+  <rect x="25" y="70" width="470" height="290" fill="url(#glaze)"/>
+  <path d="M109 180Q125 123 186 105M104 198L101 216" stroke="white" stroke-width="19" opacity=".77" fill="none" stroke-linecap="round"/>
+  <path d="M422 169Q460 256 386 332" stroke="#f1ffff" stroke-width="8" opacity=".58" fill="none" stroke-linecap="round"/>
+ </g>
+ <path d="M150 76C46 126 27 275 128 354H392C495 269 472 134 370 76Z" fill="none" stroke="#5797a8" stroke-width="4"/>
+ <path d="M150 79C46 129 31 275 129 352M370 79Q464 133 450 241" fill="none" stroke="#fff" opacity=".7" stroke-width="4"/>
+ <ellipse cx="260" cy="85" rx="116" ry="11" fill="#82151a"/>
+ <rect x="236" y="17" width="48" height="26" rx="12" fill="#283440"/>
+ <path d="M130 74Q139 32 261 29Q386 33 390 74L387 85H133Z" fill="url(#enamel)"/>
+ <path d="M162 57Q188 40 243 40" fill="none" stroke="#ffb698" stroke-width="5" stroke-linecap="round"/>
+ <rect x="126" y="70" width="268" height="18" rx="9" fill="url(#enamel)" stroke="#971c1b" stroke-width="2"/>
+ <path d="M133 349H387L421 543Q423 569 397 574H123Q97 569 99 543Z" fill="url(#enamel)" stroke="#b52b20" stroke-width="3"/>
+ <rect x="114" y="337" width="292" height="30" rx="14" fill="url(#enamel)" stroke="#b62e20" stroke-width="3"/>
+ <path d="M132 343H385" stroke="#ff9c76" stroke-width="4" stroke-linecap="round"/>
+ <path d="M123 532L147 383" stroke="#ff9775" stroke-width="6" stroke-linecap="round"/>
+ <rect x="149" y="386" width="222" height="147" rx="20" fill="#a71917" opacity=".72"/>
+ <rect x="149" y="379" width="222" height="145" rx="19" fill="url(#nickel)" stroke="#ffead0" stroke-width="3"/>
+ <rect x="256" y="402" width="89" height="97" rx="10" fill="#d9c4a5"/>
+ <rect x="260" y="406" width="81" height="86" rx="9" fill="#351e2b"/>
+ <g id="exitBall" color="#27b69b"><use href="#orb" transform="translate(301 453) scale(.78) rotate(-15)"/></g>
+ <path d="M259 478H344L351 496H251Z" fill="#7d6a5a"/>
+ <path d="M150 553H364" stroke="#fd7d61" stroke-width="4" stroke-linecap="round"/>
+ <use href="#gleam" transform="translate(52 118) rotate(8) scale(1.05)"/>
+ <use href="#gleam" transform="translate(461 76) rotate(8) scale(.72)"/>
+ <use href="#gleam" transform="translate(463 400) rotate(-9) scale(1.08)"/>
+ <use href="#gleam" transform="translate(434 436) rotate(-9) scale(.43)"/>
+</svg>
+
+          <button type="button" id="lever" aria-label="转动旋钮抽一篇"><span></span></button>
+        </div>
+      </main>
+    </div><script>(() => {
+  const draw=document.getElementById('draw');
+  const lever=document.getElementById('lever');
+  const toy=document.querySelector('.toy');
+  const pile=toy.querySelector('.pile');
+  const exit=toy.querySelector('#exitBall');
+  const entries=Array.from(document.querySelectorAll('.receipt>div:not(#before)'));
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const colors=['#e74333','#169f98','#ffa512','#6867d7','#1592d5','#fd76ad'];
+  let active=document.getElementById('before'), bag=[],running=false;
+  async function turn(){
+    if(running)return;
+    running=true;
+    if(!bag.length){
+      bag=entries.slice();
+      for(let i=bag.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [bag[j],bag[i]]=[bag[i],bag[j]];
+      }
+      if(bag.length>1 && bag.at(-1)===active)[bag[0],bag[bag.length-1]]=[bag.at(-1),bag[0]];
+    }
+    toy.classList.remove('ready');
+    if(!reduced.matches && lever.animate){
+      pile.animate([{transform:'translateY(0)'},{transform:'translate(-7px,-22px)'},{transform:'translate(6px,3px)'},{transform:'translate(3px,-14px)'},{transform:'translateY(0)'}],410);
+      await lever.animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:390,easing:'ease-in-out'}).finished.catch(()=>{});
+    }
+    active.hidden=true;
+    active=bag.pop();
+    active.hidden=false;
+    draw.textContent='再抽一篇';
+    exit.style.color=colors[entries.indexOf(active)%colors.length];
+    toy.classList.add('ready');
+    if(!reduced.matches && exit.animate)exit.animate([{transform:'translateY(-15px)',opacity:0},{transform:'translateY(4px)',opacity:1},{transform:'translateY(0)'}],230);
+    running=false;
+  }
+  draw.onclick=lever.onclick=turn;
+})();
+</script></body></html>

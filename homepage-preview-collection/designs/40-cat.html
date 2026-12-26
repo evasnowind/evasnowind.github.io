@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Prayer 个人网站首页设计探索：猫在看你"><title>猫在看你 · Prayer 首页方案</title><link rel="icon" href="../assets/favicon.ico"><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/40-cat.css"></head><body class="design-40-cat">
+    <div class="perch">
+      <header><div class="brand"><svg viewBox="0 0 52 46" fill="currentColor" aria-hidden="true"><ellipse rx="5.6" ry="8.4" cx="8" cy="20" transform="rotate(-32 8 20)"/><ellipse rx="5.7" ry="8.7" cx="19" cy="10" transform="rotate(-11 19 10)"/><ellipse rx="5.7" ry="8.7" cx="33" cy="10" transform="rotate(11 33 10)"/><ellipse rx="5.6" ry="8.4" cx="44" cy="20" transform="rotate(32 44 20)"/><path d="M12 31q14-24 28 0c6 9-1 15-9 12q-5-2-10 0C10 47 6 39 12 31"/></svg> Prayer</div><nav aria-label="更多链接"><a href="/archives/" class="" target="_blank" rel="noopener noreferrer">文章归档</a><a href="https://github.com/evasnowind" class="" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/atom.xml" class="" target="_blank" rel="noopener noreferrer">RSS</a></nav></header>
+      <main>
+        <h1>你好，我是 <i>Prayer</i>。</h1>
+        <p>我负责写博客，猫负责迎客。</p>
+        <div class="routes">
+          <a href="/blog/" class="" target="_blank" rel="noopener noreferrer">技术博客<svg aria-hidden="true" viewBox="0 0 140 10"><path d="M3 8Q60 -1 137 5Q68 5 3 8Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+          <a href="/snowy-realm/" class="" target="_blank" rel="noopener noreferrer">雪中世界<svg aria-hidden="true" viewBox="0 0 140 10"><path d="M3 8Q60 -1 137 5Q68 5 3 8Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="cat">
+          <svg aria-hidden="true" viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg" class="face">
+  <g fill="#181817">
+    <path d="M175 439Q169 350 207 265C190 179 202 32 219 17Q231-2 257 13C301 37 361 79 408 122Q496 100 546 107L534 90L576 106L573 86L608 111Q667 114 694 125Q787 39 862 10Q883 0 888 30Q912 168 892 266Q935 363 924 440Z"/>
+    <path d="M218 267L187 233L216 246M886 270L915 227L886 245M186 322L153 295L196 309M913 322L956 299L908 347"/>
+  </g>
+  <g fill="#ff937e">
+    <path d="M242 51Q284 76 356 147Q294 171 240 221Q229 131 242 51"/>
+    <path d="M855 49Q795 86 747 149Q817 176 861 222Q875 121 855 49"/>
+  </g>
+  <g fill="none" stroke="#181817" stroke-width="7" stroke-linecap="round">
+    <path d="M30 284Q121 279 254 330M56 400Q126 368 251 366M1065 286Q949 278 855 323M1047 392Q925 364 862 369"/>
+  </g>
+  <g fill="none" stroke="#fff6df" stroke-width="6" stroke-linecap="round">
+    <path d="M244 330Q262 335 274 341M229 364L275 363M827 340L865 326M830 364L873 367"/>
+    <path d="M549 354Q550 375 539 383Q523 397 503 384M550 367Q561 403 597 384"/>
+  </g>
+  <g class="awake">
+    <g transform="translate(402 274)">
+      <ellipse rx="97" ry="93" fill="#fff9e7"/>
+      <g class="pupil"><ellipse rx="44" ry="57" fill="#181817"/><circle fill="#fff9e7" cx="-14" cy="-27" r="12"/></g>
+    </g>
+    <g transform="translate(698 274)">
+      <ellipse rx="97" ry="93" fill="#fff9e7"/>
+      <g class="pupil"><ellipse rx="44" ry="57" fill="#181817"/><circle fill="#fff9e7" cx="-14" cy="-27" r="12"/></g>
+    </g>
+  </g>
+  <g class="asleep" stroke-linecap="round" fill="none">
+    <path d="M327 275Q403 339 477 275M623 275Q702 339 773 275" stroke="#fff9e7" stroke-width="12"/>
+    <path d="M936 124l43-9-29 52 45-10M984 49l62-11-47 70 67-11" transform="translate(0 -14)" stroke="#181817" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+</svg>
+
+          <button type="button" class="nose" title="让猫打个盹" aria-label="让猫打个盹"><svg viewBox="0 0 65 46" aria-hidden="true"><path fill="currentColor" d="M7 5Q29-1 56 5Q69 8 60 19L40 40Q33 47 24 39L4 18Q-4 8 7 5Z"/></svg></button>
+        </div>
+        <button type="button" class="nap">让猫打个盹</button>
+      </main>
+    </div><script>(() => {
+  const cat=document.querySelector('.cat');
+  const nap=document.querySelector('.nap'),nose=document.querySelector('.nose');
+  const pupils=Array.from(cat.querySelectorAll('.pupil'));
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  function look(x,y){
+    for(const p of pupils){
+      const box=p.parentElement.querySelector('ellipse').getBoundingClientRect();
+      const dx=x-box.left-box.width/2,dy=y-box.top-box.height/2;
+      const size=Math.max(box.width*1.55,Math.hypot(dx,dy),1);
+      p.style.transform='translate('+(41*dx/size)+'px,'+(32*dy/size)+'px)';
+    }
+  }
+  function rest(){for(const p of pupils)p.style.transform='translate(0px,-18px)'}
+  function sleep(){
+    const asleep=cat.classList.toggle('sleeping');
+    const action=asleep?'叫醒猫咪':'让猫打个盹';
+    nap.textContent=action;
+    nose.setAttribute('aria-label',action);
+    nose.title=action;
+    rest();
+  }
+  nose.onclick=nap.onclick=sleep;
+  document.addEventListener('pointermove',e=>{
+    if(!reduced.matches&&!cat.classList.contains('sleeping'))look(e.clientX,e.clientY);
+  });
+  document.documentElement.addEventListener('pointerleave',rest);
+  reduced.addEventListener('change',rest);
+  rest();
+})();
+</script></body></html>

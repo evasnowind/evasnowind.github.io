@@ -1,0 +1,31 @@
+body{background:#023b3b;color:#faedcf;font-family:Georgia,"Songti SC","Noto Serif SC",serif;--gold:#f4cb84}
+.window{position:relative;width:min(100%,185vh);margin:auto;aspect-ratio:8/5;display:grid;place-items:center;isolation:isolate}
+.window img{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.inscription{text-align:center;color:var(--gold);width:50%;display:flex;flex-direction:column;align-items:center}
+.inscription>svg{width:29%;height:auto;margin-bottom:1.25vw}
+h1{font-family:"Bodoni 72",Didot,"Times New Roman",serif;font-size:clamp(78px,min(11.45vw,20vh),265px);line-height:1.09;font-weight:400;letter-spacing:-.055em;padding-right:.05em;color:#fff1cf}
+.inscription p{font-size:clamp(20px,min(2vw,3.7vh),44px);margin:1.5vw auto 3.6vw;font-weight:500;letter-spacing:.32em;padding-left:.32em}
+.portals,.portals a,nav,.letters header,.letters>a{display:flex;align-items:center}
+.portals{gap:1.8vw;justify-content:center}
+.portals a{gap:.7em;padding:.97em 1.45em;color:#ffefcd;border:1px solid #c3a268;outline:1px solid #d5ad687a;outline-offset:-5px;border-radius:30% 3px/40% 3px;font-weight:600;letter-spacing:.12em;font-size:clamp(16px,min(1.4vw,2.6vh),30px);transition:.22s}
+.portals a+a{border-radius:3px 30%/3px 40%}
+.portals a:hover,.portals a:focus-visible{background:var(--gold);color:#103d3b;outline-color:#103d3b}
+.portals svg{width:1.28em;height:1.28em}
+nav{gap:2em;margin-top:3.7vw;font-size:clamp(14px,1.1vw,21px);letter-spacing:.11em}
+.letters{width:min(77%,1050px);margin:auto;padding:72px 0 100px}
+.letters header{justify-content:space-between;padding-bottom:28px;color:var(--gold)}
+.letters h2{font-size:26px;letter-spacing:.12em}
+.letters>a{gap:35px;border-top:1px solid #c9c1884d;padding:24px 0}
+.letters>a:hover b{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.letters time,.letters span{font-size:14px;color:#e7cfa9}.letters span{margin-left:auto}.letters b{font-weight:500;font-size:19px}
+@media(max-width:900px){.portals a{padding:.85em 1em}.inscription p{margin-bottom:2.8vw}.inscription>svg{width:22%}}
+@media(max-width:720px){
+ .window{aspect-ratio:auto;min-height:clamp(475px,90svh,720px);padding:40px 0}
+ .window img{object-fit:fill}.inscription{width:54%}
+ h1{font-size:14vw}.inscription p{font-size:18px;margin:20px auto 32px;letter-spacing:.14em}
+ .inscription>svg{width:55%;margin-bottom:18px}.portals{flex-direction:column;gap:16px}
+ .portals a{font-size:16px;gap:10px;padding:16px 22px;border-radius:18px 2px!important}
+ nav{margin-top:32px;gap:22px}
+ .letters{width:87%;padding:46px 0}.letters>a{gap:8px;align-items:start;flex-direction:column}.letters span{display:none}.letters b{font-size:17px}
+}
+@media(max-width:360px){.portals a{padding:15px 14px}}
