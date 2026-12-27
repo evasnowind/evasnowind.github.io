@@ -20,7 +20,6 @@
           {{ config.author | escape }}
         </span>
         <nav aria-label="更多内容">
-          <a href="{{ url_for('/homepage-preview-collection/') }}" title="首页在线式预览">首页作品集</a>
           <a href="{{ url_for('/archives/') }}">文章归档</a>
           <a href="https://github.com/evasnowind" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="{{ url_for('/atom.xml') }}">RSS</a>
@@ -35,6 +34,12 @@
           </a>
           <a href="{{ url_for('/snowy-realm/') }}">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 19 8.5 5l4 7 3-5 7.5 12H1Zm4-7 3.5 1 2-3m2 2 4 7"/></svg>雪中世界
+          </a>
+          <a href="{{ url_for('/homepage-preview-collection/') }}" title="首页在线式预览">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/>
+              <rect x="2" y="14" width="8" height="8" rx="1.5"/><rect x="14" y="14" width="8" height="8" rx="1.5"/>
+            </svg>首页作品集
           </a>
         </div>
       </div>
